@@ -93,6 +93,24 @@ class Revisao(unittest.TestCase):
         x = lambda d: {"data": dia(d), "valor": D(100), "historico": ""}
         pares = conciliar([x("01/12/2026"), x("02/12/2026")], [x("02/12/2026"), x("03/12/2026")])[0]
         self.assertIn((2, 2), [(e["data"].day, r["data"].day) for e, r in pares]); self.assertEqual(len(pares), 2)
+    def test_igual_a_busca_exaustiva(self):
+        import itertools, random
+        from datetime import date
+        random.seed(1)
+        def melhor(e, r, janela, i=0, usados=frozenset()):
+            if i == len(e): return (0, 0)
+            res = melhor(e, r, janela, i+1, usados)
+            for j, x in enumerate(r):
+                d = abs((e[i]["data"] - x["data"]).days)
+                if j not in usados and d <= janela:
+                    n, k = melhor(e, r, janela, i+1, usados | {j})
+                    res = max(res, (n+1, k + (d == 0)))
+            return res
+        for _ in range(400):
+            janela = random.randint(0, 3)
+            e, r = ([{"data": date(2026, 12, random.randint(1, 9)), "valor": D(1)} for _ in range(random.randint(0, 6))] for _ in "er")
+            pares = conciliar(e, r, janela)[0]
+            self.assertEqual((len(pares), sum(a["data"] == b["data"] for a, b in pares)), melhor(e, r, janela))
     def test_maximo_de_pares(self):
         x = lambda d: {"data": dia(d), "valor": D(100), "historico": ""}
         self.assertEqual(len(conciliar([x("03/12/2026"), x("05/12/2026")], [x("01/12/2026"), x("03/12/2026")])[0]), 2)

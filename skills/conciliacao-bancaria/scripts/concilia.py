@@ -45,11 +45,23 @@ def conciliar(extrato, razao, dias=2):
     indices = []
     for es, rs in grupos.values():
         es.sort(key=lambda n: extrato[n]["data"]); rs.sort(key=lambda n: razao[n]["data"])
-        maximo = _em_ordem(extrato, razao, es, rs, dias)
-        exatos = _em_ordem(extrato, razao, es, rs, 0)
-        ea, ra = {a for a, _ in exatos}, {b for _, b in exatos}
-        resto = _em_ordem(extrato, razao, [n for n in es if n not in ea], [n for n in rs if n not in ra], dias)
-        indices += exatos + resto if len(exatos) + len(resto) == len(maximo) else maximo
+        total = len(_em_ordem(extrato, razao, es, rs, dias))
+        por_dia = ({}, {})
+        for n in es: por_dia[0].setdefault(extrato[n]["data"], []).append(n)
+        for n in rs: por_dia[1].setdefault(razao[n]["data"], []).append(n)
+        fixos = []
+        for data in sorted(set(por_dia[0]) & set(por_dia[1])):
+            a, b = por_dia[0][data], por_dia[1][data]
+            baixo, alto = 0, min(len(a), len(b))  # quantos pares desta data cabem sem perder par no total
+            while baixo < alto:
+                k = (baixo + alto + 1) // 2
+                fora_a, fora_b = set(a[:k]), set(b[:k])
+                resto = _em_ordem(extrato, razao, [n for n in es if n not in fora_a], [n for n in rs if n not in fora_b], dias)
+                if len(fixos) + k + len(resto) == total: baixo = k
+                else: alto = k - 1
+            fixos += list(zip(a[:baixo], b[:baixo]))
+            es = [n for n in es if n not in set(a[:baixo])]; rs = [n for n in rs if n not in set(b[:baixo])]
+        indices += fixos + _em_ordem(extrato, razao, es, rs, dias)
     ui, uj = {a for a, _ in indices}, {b for _, b in indices}
     return ([(extrato[a], razao[b]) for a, b in indices],
             [e for n, e in enumerate(extrato) if n not in ui], [r for n, r in enumerate(razao) if n not in uj])
