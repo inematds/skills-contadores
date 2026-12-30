@@ -81,6 +81,10 @@ class Revisao(unittest.TestCase):
     def test_irrf_ate_10_dispensado(self):
         r = folha("2026-12", 5010)
         self.assertEqual((r["irrf"], r["dispensado"]), (D(0), True))
+    def test_muitos_iguais_e_abertura_zero(self):
+        x = {"data": dia("01/12/2026"), "valor": D(100), "historico": ""}
+        self.assertEqual(len(conciliar([x]*3000, [x]*3000)[0]), 3000)
+        with self.assertRaises(ValueError): situacao(2026, [1], abertura=0)
     def test_maximo_de_pares(self):
         x = lambda d: {"data": dia(d), "valor": D(100), "historico": ""}
         self.assertEqual(len(conciliar([x("03/12/2026"), x("05/12/2026")], [x("01/12/2026"), x("03/12/2026")])[0]), 2)

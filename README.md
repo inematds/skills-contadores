@@ -42,14 +42,15 @@ Conferidas nas fontes oficiais em 30/12/2026. Cada `SKILL.md` cita a sua.
 
 | Conta | Vale para |
 |---|---|
-| INSS e IRRF | competências de 2026 (o programa recusa 2027) |
+| INSS | competências de 2026 |
+| IRRF | pagamentos feitos em 2026 |
 | DAS | competências até 12/2026 (a LC 214/2025 muda os anexos em 2027) |
 | Limite do MEI | 2026; 2027 e 2028 em diante pela LC 238/2026, condicionada à previsão no orçamento (art. 3º) |
 | CBS/IBS de teste | só 2026 |
 
 ## Limites
 
-O DAS não trata locação de bens móveis, ST (substituição tributária), monofásico (imposto cobrado uma só vez na cadeia), monofásico, ISS retido, exportação, início de atividade nem RBT12 acima de R$ 3,6 milhões. A folha não trata 13º, férias, rescisão nem pró-labore. Todo resultado é rascunho: confira no sistema oficial antes de transmitir ou pagar.
+O DAS não trata locação de bens móveis, ST (substituição tributária), monofásico (imposto cobrado uma só vez na cadeia), ISS retido, exportação, início de atividade nem RBT12 acima de R$ 3,6 milhões. A folha não trata 13º, férias, rescisão nem pró-labore. Todo resultado é rascunho: confira no sistema oficial antes de transmitir ou pagar.
 
 ---
 

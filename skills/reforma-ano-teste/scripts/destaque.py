@@ -24,7 +24,7 @@ def main():
     a = p.parse_args()
     try: r = destaque(a.data, a.base, a.reducao, a.simples)
     except (ValueError, ArithmeticError) as e: sys.exit(f"ERRO: {e}")
-    print(f"CBS: R$ {r['cbs']}\nIBS: R$ {r['ibs']}\n{r['motivo']}")
     print("Não vale para combustíveis e biocombustíveis do regime específico (arts. 172 a 180). Confira base e classificação nas notas técnicas do documento fiscal.")
+    print(f"CBS: R$ {r['cbs']}\nIBS: R$ {r['ibs']}\n{r['motivo']}")
 
 if __name__ == "__main__": main()

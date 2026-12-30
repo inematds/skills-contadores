@@ -27,21 +27,22 @@ def ler(caminho):
         return [{"data": dia(x["data"]), "valor": valor(x["valor"]), "historico": x.get("historico") or ""} for x in r]
 
 def conciliar(extrato, razao, dias=2):
-    """Mesmo valor, datas a até `dias`, um para um. Faz o maior número de pares possível, preferindo datas próximas."""
+    """Mesmo valor, datas a até `dias`, um para um, com o maior número de pares possível."""
     if dias < 0: raise ValueError("--dias não pode ser negativo")
-    cand = [sorted((j for j, r in enumerate(razao) if e["valor"] == r["valor"] and abs((e["data"]-r["data"]).days) <= dias),
-                   key=lambda j, e=e: abs((e["data"]-razao[j]["data"]).days)) for e in extrato]
-    dono = {}
-    def tenta(i, visto):
-        for j in cand[i]:
-            if j in visto: continue
-            visto.add(j)
-            if j not in dono or tenta(dono[j], visto): dono[j] = i; return True
-        return False
-    for i in sorted(range(len(extrato)), key=lambda i: extrato[i]["data"]): tenta(i, set())
-    pares = [(extrato[i], razao[j]) for j, i in dono.items()]
-    ui = set(dono.values())
-    return (pares, [e for i, e in enumerate(extrato) if i not in ui], [r for j, r in enumerate(razao) if j not in dono])
+    grupos = {}
+    for lado, lista in enumerate((extrato, razao)):
+        for n, x in enumerate(lista): grupos.setdefault(x["valor"], ([], []))[lado].append(n)
+    pares, ui, uj = [], set(), set()
+    for es, rs in grupos.values():
+        es.sort(key=lambda n: extrato[n]["data"]); rs.sort(key=lambda n: razao[n]["data"])
+        a = b = 0
+        while a < len(es) and b < len(rs):  # janela de mesma largura: parear em ordem de data é o máximo
+            d = (razao[rs[b]]["data"] - extrato[es[a]]["data"]).days
+            if d < -dias: b += 1
+            elif d > dias: a += 1
+            else:
+                pares.append((extrato[es[a]], razao[rs[b]])); ui.add(es[a]); uj.add(rs[b]); a += 1; b += 1
+    return (pares, [e for n, e in enumerate(extrato) if n not in ui], [r for n, r in enumerate(razao) if n not in uj])
 
 def main():
     p = argparse.ArgumentParser()

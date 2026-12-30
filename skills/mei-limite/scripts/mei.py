@@ -17,7 +17,7 @@ def limite_mensal(ano):
 
 def situacao(ano, receitas, abertura=None):
     """receitas: valores mensais em ordem. abertura: mês de abertura nesse ano; None se o MEI já existia."""
-    inicio = abertura or 1
+    inicio = 1 if abertura is None else abertura
     rec = [D(str(x)) for x in receitas]
     if not 1 <= inicio <= 12: raise ValueError("início deve ser de 1 a 12")
     meses = 13 - inicio
