@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills para contadores de Brasil: tu IA calcula con programas y tú revisas</title>
+<meta name="description" content="Deja de rehacer las cuentas que la IA hizo de memoria. DAS, nómina, vacaciones y MEI calculados con un programa, con la cuenta a la vista para que la revises.">
+<meta property="og:title" content="Skills para contadores de Brasil: la cuenta sale de un programa">
+<meta property="og:description" content="DAS, nómina, vacaciones y conciliación con tu IA, listos para revisar. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/skills-contadores/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/skills-contadores/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/skills-contadores/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/skills-contadores/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+
+.q-img{margin-top:22px}.q-img img{aspect-ratio:11/5}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar al contenido</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧮 Skills para contadores de Brasil</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#quem">Por dónde empezar</a><a href="#passos">Cómo se hace</a><a href="#jeitos">3 trabajos</a><a href="#custos">Cuánto cuesta</a><a href="#comecar">Consigue el kit</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Skills para contadores de Brasil</span> <span class="esp">Para usar en Claude Code y en Codex</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tú pides el cálculo.</span> <span class="l">El programa calcula.</span> <span class="l">Tú revisas y firmas.</span></span>
+</h1>
+<p class="lead">Deja de rehacer las cuentas que la IA hizo de memoria. Con estas skills, que son instrucciones listas para tu IA, un programa calcula el DAS, la nómina, las vacaciones y el límite del MEI. Muestra los números usados y rechaza los meses sin tabla verificada.</p>
+</div>
+<figure class="f2"><img alt="Banner Skills para contadores de Brasil: deja de rehacer las cuentas que la IA hizo de memoria" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver los 3 trabajos</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Tu IA hace la instalación contigo, sin programar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tablas de 2026, verificadas en las fuentes oficiales el 30 de diciembre de 2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>DAS y nómina de 2027 todavía no: el programa avisa y se detiene.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Calculadora de escritorio con cinta de papel sobre documentos, con luz de estudio" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para qué sirve este kit</p>
+<p class="frase"><strong>Pides la tarea en portugués y recibes la cuenta hecha por un programa, lista para revisar.</strong> Son 9 skills para la rutina de un despacho contable brasileño, en tres tipos de trabajo:</p>
+<ul class="tres-j">
+<li>impuesto y límite: el DAS del Simples, el límite del MEI y el desglose de CBS e IBS, los nuevos tributos de la reforma;</li>
+<li>nómina: seguridad social (INSS), impuesto sobre la renta, vacaciones y aguinaldo (13º);</li>
+<li>rutina: conciliación, cierre, solicitud de documentos y requerimientos fiscales.</li>
+</ul>
+<p class="mut">Necesitas Claude Code o Codex, que son IA que trabajan en los archivos de tu computadora. El kit es gratuito, no es oficial y no reemplaza al contador.</p>
+<h2 class="h2b">Qué es una skill</h2>
+<p class="sub">Es una carpeta con instrucciones que la IA lee cuando surge el tema: qué preguntar, qué programa ejecutar, qué entregar y cuándo detenerse. En las cuentas, la IA no inventa el número. Le pasa los datos al programa y te trae su respuesta.</p>
+<p class="analogia"><b>Como en el día a día:</b> es el practicante con la rutina por escrito y la calculadora correcta en la mano. Él prepara, tú revisas y firmas.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Por dónde empezar</p>
+<h2>¿Cuál de estas frases dijiste esta semana?</h2>
+<p class="sub">Son tres trabajos de oficina. Empieza por cualquiera: funcionan por separado.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Calculadora junto a monedas apiladas en distintas alturas" height="507" loading="lazy" src="../assets/quem-1.jpg" width="760"><span class="mp-n">1 · Impuesto y límite</span><b>“Tengo que revisar este DAS”</b><span class="mp-d">La boleta del Simples, el límite del MEI o el impuesto detallado en la factura.</span></a>
+<a class="mp" href="#parte-2"><img alt="Reloj checador con una tarjeta de papel insertada" height="507" loading="lazy" src="../assets/quem-2.jpg" width="760"><span class="mp-n">2 · Nómina</span><b>“El recibo de sueldo llegó diferente”</b><span class="mp-d">Un empleado preguntó y quieres ver el cálculo paso a paso.</span></a>
+<a class="mp" href="#parte-3"><img alt="Pila de carpetas de archivo con una de ellas sacada hacia afuera" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · Rutina</span><b>“El estado de cuenta no cuadra”</b><span class="mp-d">Falta un documento, falta un registro y hay que cerrar el mes.</span></a>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Seis tareas del kit: DAS del Simples, límite del MEI, nómina y vacaciones, conciliación, solicitud de documentos y cierre del mes" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo hacerlo</p>
+<h2>De la instrucción a la cuenta revisada, en 4 pasos</h2>
+<p class="sub">¿Primera vez? Antes, <a href="#comecar">pega la instrucción del kit</a> en tu IA. Después, cada tarea sigue este camino.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Haces el pedido con los datos</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Escribe la tarea, el mes y los montos. Quita el nombre y el CPF del cliente: la cuenta no los necesita.</p></div>
+<p class="porque"><span>Por qué</span> El mes decide qué tabla se aplica.</p>
+<a class="ir" href="#parte-1">Ver una instrucción de DAS</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>La IA elige la skill y pregunta lo que falta</h3></header>
+<div class="quem"><span class="tag">La IA</span><p>Lee las instrucciones de esa tarea. Si falta un dato, te lo pregunta.</p></div>
+<p class="porque"><span>Por qué</span> El kit ordena no inventar datos de clientes.</p>
+<a class="ir" href="#parte-2">Ver una instrucción de nómina</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>El programa hace la cuenta o se niega</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Calcula en tu computadora y muestra los números usados. Si la tabla de ese mes no fue verificada, se detiene, y la skill le ordena a la IA detenerse también.</p></div>
+<p class="porque"><span>Por qué</span> Es mejor negarse que entregar un número con una tabla vencida.</p>
+<a class="ir" href="#parte-1" onclick="document.querySelector('#parte-1 [data-ver=jan]').click();setTimeout(function(){document.querySelector('#parte-1 .lab').scrollIntoView({block:'center'})},80)">Ver el rechazo de 2027</a></article>
+<article class="passo">
+<header><span class="n">4</span><h3>Tú revisas y firmas</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Compara con el sistema oficial antes de transmitir o pagar.</p></div>
+<p class="porque"><span>Por qué</span> Todo lo que sale del kit es un borrador. La responsabilidad técnica es tuya.</p>
+<a class="ir" href="#parte-3">Ver una conciliación</a></article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 3 trabajos</p>
+<h2>¿Qué puedes pedir en cada uno?</h2>
+<p class="sub">Piensa en los tres escritorios de una oficina: el de impuestos, el de personal y el de la rutina con el cliente.</p>
+<nav class="trilha" aria-label="Los 3 trabajos"><a href="#parte-1">1. Impuesto y límite</a><a href="#parte-2">2. Nómina</a><a href="#parte-3">3. Rutina</a></nav>
+
+
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">¿Cómo sale un DAS que se pueda revisar?</h3>
+<p class="resposta">Indicas el mes, los ingresos de los 12 meses anteriores y los ingresos del mes. El programa devuelve <b>el anexo, el tramo, la tasa efectiva y el monto</b>. El DAS es la boleta única del Simples Nacional.</p>
+</div><figure><img alt="Calculadora grande con un disco de metal dividido en tramos" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Cambia la nómina y el mes y mira el DAS</h4>
+<p class="op-t">Empresa de servicios sujeta al factor R. Ingresos: R$ 720 mil en 12 meses y R$ 60 mil en el mes. Nómina de 12 meses:</p>
+<div class="ops" data-grupo role="group" aria-label="Nómina de 12 meses"><button type="button" data-ver="alta">R$ 210 mil</button><button type="button" data-ver="baixa">R$ 150 mil</button></div>
+<p class="op-t" style="margin-top:14px">Mes de los ingresos:</p>
+<div class="ops" data-grupo role="group" aria-label="Mes de los ingresos"><button type="button" data-ver="nov">Noviembre de 2026</button><button type="button" data-ver="jan">Enero de 2027</button></div>
+<div aria-live="polite" style="margin-top:18px">
+<div class="cx" data-caso="alta+nov"><h5>DAS de R$ 6.630,00 por el Anexo III</h5><p>La nómina es el 29,16% de los ingresos. Con 28% o más, se aplica el Anexo III. Tasa efectiva: 11,05%.</p></div>
+<div class="cx" data-caso="baixa+nov"><h5>DAS de R$ 10.875,00 por el Anexo V</h5><p>La nómina es el 20,83% de los ingresos. Por debajo de 28%, se aplica el Anexo V. Tasa efectiva: 18,125%.</p></div>
+<div class="cx" data-caso="alta+jan"><h5>El programa lo rechaza</h5><p><code>competência 2027-01 fora da validade das tabelas</code> (las tablas no cubren ese mes). La ley de la reforma cambia los anexos en 2027.</p></div>
+<div class="cx" data-caso="baixa+jan"><h5>El programa lo rechaza</h5><p><code>competência 2027-01 fora da validade das tabelas</code> (las tablas no cubren ese mes). La ley de la reforma cambia los anexos en 2027.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Revisa una boleta, un límite o una factura</h4></div>
+<ol class="faz">
+<li><div><h5>Le pides a la IA</h5><p>“Calcula el DAS de noviembre de 2026: comercio, Anexo I, R$ 720 mil en 12 meses y R$ 60 mil en el mes.”</p></div><div><h5>Aparece</h5><p><code>Alíquota efetiva: 7.5750%</code> (tasa efectiva) y <code>DAS: R$ 4545.00</code></p></div><div><h5>Si algo sale mal</h5><p>¿No coincide con el sistema oficial? Mira si hay ingresos en más de un anexo o impuestos ya retenidos.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Este MEI facturó 6.000, 7.500 y 8.200 de enero a marzo de 2026. ¿Va a pasar el límite?”</p></div><div><h5>Aparece</h5><p>Faltan R$ 59.300 para el límite de R$ 81 mil. Al ritmo actual: <code>excesso até 20%</code> (exceso de hasta 20%)</p></div><div><h5>Si algo sale mal</h5><p>La proyección es un promedio simple. En negocios de temporada, falla.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>Pides el DAS de enero de 2027. ¿Qué hace el programa?</p>
+<div class="ops"><button type="button" data-q="No usa una tabla vencida. Vuelve al cuadro y elige enero de 2027.">Usa la tabla de 2026</button><button type="button" data-q="ok|Correcto. Lo rechaza y dice hasta qué mes vale la tabla.">Lo rechaza y dice por qué</button><button type="button" data-q="No hace estimaciones. Sin una tabla revisada, no da ningún número.">Da un monto estimado</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Más a fondo</h4>
+<details><summary>¿Qué es el factor R?</summary><p>Es la nómina de 12 meses dividida entre los ingresos de 12 meses, y se usa en algunas actividades de servicios. La nómina suma salarios, pró-labore (el pago a los socios por su trabajo), contribución patronal pagada y FGTS (LC 123/2006, art. 18, § 24). Con 28% o más, el cálculo va al Anexo III; por debajo de eso, al Anexo V.</p></details>
+<details><summary>¿Qué no incluye el cálculo del DAS?</summary><p>Alquiler de bienes muebles, sustitución tributaria, impuesto cobrado una sola vez en la cadena (monofásico), ISS retenido, exportación, empresa que recién inicia actividades e ingresos de 12 meses superiores a R$ 3,6 millones. En esos casos, hazlo en el PGDAS-D, el programa oficial del Simples.</p></details>
+<details><summary>¿Y el límite del MEI en 2027 y 2028?</summary><p>La LC 238/2026 prevé R$ 110 mil en 2027 y R$ 140 mil a partir de 2028. Los montos dependen de que estén previstos en el presupuesto (art. 3º). El programa calcula con ellos y muestra este aviso: revisa el texto vigente antes de orientar al cliente.</p></details>
+<details><summary>¿Y la CBS y el IBS en la factura?</summary><p>Son los nuevos tributos de la reforma. En 2026 las tasas son de prueba: sobre una base de R$ 1.000, la CBS de 0,9% da R$ 9,00 y el IBS de 0,1% da R$ 1,00. Quien cumple las obligaciones accesorias queda exento de pagarlos (LC 214/2025, art. 348, § 1º). Para el Simples, estas tasas no se aplican. El programa solo sirve para operaciones de 2026.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> es como pedir la cuenta detallada en vez de solo el total.</p>
+<p class="guarde"><span>Recuerda esto</span> Indica siempre el mes. De él depende la tabla.</p>
+</article>
+
+
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">¿Por qué este fue el descuento del sueldo?</h3>
+<p class="resposta">El programa muestra la cuenta: <b>INSS, deducción usada, base, impuesto antes y después de la reducción y sueldo neto</b>. La comparas con tu sistema de nómina y encuentras dónde está la diferencia.</p>
+</div><figure><img alt="Sobre de pago abierto con tres bloques de papel separados" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Cambia el sueldo y mira el descuento</h4>
+<p class="op-t">Sueldo de noviembre de 2026, pagado en diciembre, sin dependientes:</p>
+<div class="ops" data-grupo role="group" aria-label="Sueldo bruto"><button type="button" data-ver="5">R$ 5.000</button><button type="button" data-ver="6">R$ 6.000</button><button type="button" data-ver="8">R$ 8.000</button></div>
+<div aria-live="polite" style="margin-top:18px">
+<div class="cx" data-caso="5"><h5>Sueldo neto de R$ 4.498,50</h5><p>INSS de R$ 501,50 e impuesto sobre la renta cero. La tabla daría R$ 312,89, y la reducción de la Ley 15.270/2025 quita todo ese monto.</p></div>
+<div class="cx" data-caso="6"><h5>Sueldo neto de R$ 4.973,39</h5><p>INSS de R$ 641,50 e impuesto de R$ 385,11. La reducción todavía existe, pero es menor: R$ 179,75.</p></div>
+<div class="cx" data-caso="8"><h5>Sueldo neto de R$ 6.040,64</h5><p>INSS de R$ 921,50 e impuesto de R$ 1.037,86. Con ese sueldo ya no hay reducción.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Explica un recibo de sueldo y calcula vacaciones</h4></div>
+<ol class="faz">
+<li><div><h5>Tú le pides a la IA</h5><p>“Revisa la nómina de noviembre de 2026, pagada en diciembre: sueldo bruto de R$ 6.000 y 1 dependiente.”</p></div><div><h5>Aparece</h5><p><code>INSS: R$ 641.50</code>, <code>IRRF: R$ 332.97</code> y el sueldo neto de <code>R$ 5025.53</code></p></div><div><h5>Si algo sale mal</h5><p>¿Diferencia de centavos en el INSS? El programa recorta los centavos tramo por tramo. Algunos sistemas lo hacen de otra forma.</p></div></li>
+<li><div><h5>Tú le pides a la IA</h5><p>“Vacaciones de alguien que gana R$ 3.000, sin faltas, cambiando por dinero un tercio de los días.”</p></div><div><h5>Aparece</h5><p>Vacaciones, tercio y abono, uno por línea, y <code>total: 4000.00</code></p></div><div><h5>Si algo sale mal</h5><p>Ese monto es bruto. Todavía faltan el INSS, el impuesto sobre la renta y el depósito del FGTS.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>El sueldo de diciembre de 2026 se va a pagar en enero de 2027. ¿El programa lo calcula?</p>
+<div class="ops"><button type="button" data-q="ok|Correcto. El impuesto sobre la renta sigue el mes del pago, y la tabla verificada es la de 2026.">No, se niega</button><button type="button" data-q="El INSS sigue el mes trabajado, pero el impuesto sobre la renta sigue el mes del pago.">Sí, el trabajo fue en 2026</button><button type="button" data-q="No entrega cuentas a medias. Con pago en 2027, se niega.">Solo la parte del INSS</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Más a fondo</h4>
+<details><summary>¿Por qué pide dos meses?</summary><p>El mes trabajado define la tabla del INSS. El mes del pago define la del impuesto sobre la renta (IRRF). Las dos tablas verificadas son las de 2026.</p></details>
+<details><summary>¿De dónde salen las tablas?</summary><p>El INSS sale de la <a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal" target="_blank" rel="noopener">Portaria Interministerial MPS/MF 13/2026</a>. El impuesto sobre la renta sale de las <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026" target="_blank" rel="noopener">tablas de la Receita Federal de 2026</a>, que ya incluyen la reducción de la Ley 15.270/2025.</p></details>
+<details><summary>¿Cómo calcula el aguinaldo?</summary><p>Cuenta los meses del año con 15 días o más de trabajo. Quien gana R$ 3.000 y tiene 7 meses recibe <code>R$ 1750.00</code> brutos. El adelanto, la primera cuota, tiene otra base y no se calcula.</p></details>
+<details><summary>¿Las faltas cambian las vacaciones?</summary><p>Sí. Hasta 5 faltas injustificadas, son 30 días; de 6 a 14, son 24; de 15 a 23, son 18; de 24 a 32, son 12; con más que eso, ninguno (CLT, art. 130). El programa aplica esa escala.</p></details>
+<details><summary>¿Qué queda fuera?</summary><p>La liquidación por fin de contrato, el pró-labore (pago a socios), los trabajadores independientes y quienes tienen más de un empleo. En la nómina mensual, el aguinaldo y las vacaciones también quedan fuera, porque tienen reglas propias. Revisa además el convenio colectivo.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> es como revisar la cuenta del restaurante producto por producto, en vez de discutir el total.</p>
+<p class="guarde"><span>Recuerda esto</span> Para la nómina, di dos meses: el trabajado y el del pago.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">¿Qué quedó sin pareja entre el banco y el libro mayor?</h3>
+<p class="resposta">El programa junta los movimientos del mismo valor con fechas cercanas y muestra <b>solo lo que no encontró pareja</b>. Las otras tres skills se encargan del resto del mes: cierre, pedido de documentos y requerimientos oficiales.</p>
+</div><figure><img alt="Dos filas de bloques lado a lado, con un bloque dorado sin pareja" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Cambia el margen de días y mira qué sobra</h4>
+<p class="op-t">Ejemplo con 4 movimientos en el estado de cuenta y 4 en el libro mayor. Aceptar fechas con una diferencia de hasta:</p>
+<div class="ops" data-grupo role="group" aria-label="Margen de días"><button type="button" data-ver="0">Ningún día</button><button type="button" data-ver="2">2 días</button></div>
+<div aria-live="polite" style="margin-top:18px">
+<div class="cx" data-caso="0"><h5>2 parejas, y sobran 4 movimientos</h5><p>El cobro de R$ 3.400 entró al banco el día 5 y se registró el día 6. Sin margen, sobra en los dos lados.</p></div>
+<div class="cx" data-caso="2"><h5>3 parejas, y sobran 2 movimientos</h5><p>Quedan la comisión de R$ 49,90, que solo está en el banco, y un cheque de R$ 700, que solo está en el libro mayor. Ahí es donde debes mirar.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Cierra el mes sin buscar a simple vista</h4></div>
+<ol class="faz">
+<li><div><h5>Le pides a la IA</h5><p>“Concilia el estado de cuenta con el libro mayor. Los dos archivos están en esta carpeta.”</p></div><div><h5>Aparece</h5><p>Cuántas parejas encontró (en el ejemplo de arriba, <code>Conciliados: 3</code>) y las listas <code>Só no extrato</code> (solo en el banco) y <code>Só no razão</code> (solo en el libro mayor). Con tus archivos, la cantidad depende de los movimientos y del margen.</p></div><div><h5>Si algo sale mal</h5><p>¿El estado de cuenta está en PDF? Pide que lo convierta en una copia y que revise la suma antes.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Escribe el mensaje para el cliente: faltan el estado de cuenta de noviembre y las facturas de compra. Plazo: 5 de diciembre.”</p></div><div><h5>Aparece</h5><p>Un mensaje corto, en palabras que el cliente entiende, con la lista y la fecha.</p></div><div><h5>Si algo sale mal</h5><p>Cambia el tono antes de mandarlo. Quien lo envía eres tú.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>Dos movimientos tienen el mismo valor y la misma fecha. ¿Eso prueba que son la misma operación?</p>
+<div class="ops"><button type="button" data-q="El mismo valor puede repetirse en un mismo día. Lee la descripción.">Sí, lo prueba</button><button type="button" data-q="El margen de días solo junta fechas cercanas. No prueba nada.">Solo con margen cero</button><button type="button" data-q="ok|Correcto. El propio programa lo avisa: revisa las descripciones de los valores repetidos.">No lo prueba</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Más a fondo</h4>
+<details><summary>¿Y las ventas con tarjeta?</summary><p>Revísalas aparte, con el reporte de la empresa de tarjetas. El depósito junta varias ventas y ya llega con la comisión descontada, así que no coincide una por una.</p></details>
+<details><summary>¿Qué hace la skill de cierre?</summary><p>Guía el mes en 7 puntos: documentos, bancos, facturas, nómina, cálculo de impuestos, balance de comprobación y un resumen de una página para el dueño. Cada punto queda como hecho, pendiente o no corresponde, con el motivo.</p></details>
+<details><summary>¿Qué hace la skill de requerimientos oficiales?</summary><p>Arma una ficha con la entidad, lo que piden y el plazo tal como está escrito, hace una lista de las pruebas que faltan y redacta el borrador. La regla es no inventar artículos de ley, y lo que no se consultó en la fuente sale marcado <code>conferir</code> (por verificar). En caso de acta de infracción, plazo corto o monto alto, indica que participe un abogado tributario.</p></details>
+<details><summary>¿Registra algo en mi sistema?</summary><p>No. El programa solo lee los dos archivos. La instrucción de la skill también prohíbe registrar movimientos, enviar declaraciones o pagar impuestos.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> es como juntar calcetines. Los que tienen pareja van al cajón, y solo buscas los que sobraron.</p>
+<p class="guarde"><span>Recuerda esto</span> El programa encuentra lo que sobra. La causa la confirmas tú.</p>
+</article>
+
+<div class="lado"><h3>Los 3 trabajos lado a lado</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Trabajo</th><th>Tú informas</th><th>Recibes</th><th>Sirve para</th></tr></thead><tbody>
+<tr><th>1 · Impuesto y límite</th><td data-c="Tú informas">mes, ingresos y, si aplica el factor R, la nómina</td><td data-c="Recibes">DAS, límite del MEI, CBS e IBS</td><td data-c="Sirve para">DAS hasta 12/2026; CBS e IBS solo 2026; MEI de 2027 en adelante con aviso</td></tr>
+<tr><th>2 · Nómina</th><td data-c="Tú informas">salario, dependientes y los dos meses</td><td data-c="Recibes">INSS, impuesto sobre la renta y neto; vacaciones y aguinaldo brutos</td><td data-c="Sirve para">salario trabajado y pagado en 2026; vacaciones y aguinaldo no dependen de esas tablas</td></tr>
+<tr><th>3 · Rutina</th><td data-c="Tú informas">estado de cuenta y libro mayor, pendientes o la notificación oficial</td><td data-c="Recibes">diferencias, guía, mensaje o borrador</td><td data-c="Sirve para">cualquier mes</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Cuestiones importantes</p>
+<h2>Dos preguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Llegó 2027. ¿El kit todavía sirve?</h3>
+<p class="sub">Sirve en parte. Las tablas se revisaron el 30 de diciembre de 2026. Los cálculos que dependen de ellas llegan hasta 2026, hasta que alguien revise las nuevas y actualice el kit.</p>
+<div class="duas">
+<div class="bloco"><h3>Sigue sirviendo</h3><ul class="lista sim">
+<li><div><strong>Revisar los meses de 2026</strong><span>DAS hasta diciembre, y sueldos trabajados y pagados en 2026.</span></div></li>
+<li><div><strong>Vacaciones y 13º en bruto</strong><span>el cálculo no usa la tabla del año.</span></div></li>
+<li><div><strong>Límite del MEI, con aviso</strong><span>el de 2027 depende de una previsión en el presupuesto. Revísalo antes de orientar al cliente.</span></div></li>
+<li><div><strong>Conciliación, cierre, solicitud de documentos y requerimientos</strong><span>no dependen de ninguna tabla.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>El programa rechaza</h3><ul class="lista">
+<li><div><strong>DAS de enero de 2027 en adelante</strong><span>la LC 214/2025 cambia los anexos.</span></div></li>
+<li><div><strong>Nómina trabajada o pagada en 2027</strong><span>incluye el sueldo de diciembre pagado en enero.</span></div></li>
+<li><div><strong>Desglose de CBS e IBS en 2027</strong><span>las tasas de prueba son solo de 2026.</span></div></li>
+</ul></div>
+</div>
+<figure class="q-img"><img alt="Calendario de escritorio mientras se pasa la última hoja" height="507" loading="lazy" src="../assets/questao-1.jpg" width="1100"></figure>
+<p class="analogia"><b>Como en el día a día:</b> es como el medicamento con la fecha de vencimiento en la caja. Es mejor que la caja avise a que lo descubras después.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Y los datos de mi cliente?</h3>
+<p class="sub">El cálculo se hace en tu computadora. Pero lo que le escribes a la IA, y los archivos que ella lee, van a la empresa de la IA y siguen su política de privacidad.</p>
+<div class="duas">
+<div class="bloco"><h3>Antes de pedir</h3><ul class="lista sim">
+<li><div><strong>Quita lo que el cálculo no usa</strong><span>nombre, CPF, CNPJ, dirección y número de cuenta bancaria.</span></div></li>
+<li><div><strong>Usa un código para el cliente</strong><span>“cliente 14” basta para que lo encuentres después.</span></div></li>
+<li><div><strong>Lee la política de tu IA</strong><span>mira qué guarda y si lo usa para entrenar.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Lo que la skill le ordena a la IA no hacer</h3><ul class="lista">
+<li><div><strong>Enviar datos del cliente a otro servicio</strong><span>la indicación está en todas las skills.</span></div></li>
+<li><div><strong>Transmitir declaraciones o pagar boletas</strong><span>eso lo sigues haciendo tú, en el sistema oficial.</span></div></li>
+<li><div><strong>Completar un dato que falta</strong><span>ella te pregunta.</span></div></li>
+</ul></div>
+</div>
+<figure class="q-img"><img alt="Carpeta de documentos cerrada dentro de una caja fuerte pequeña" height="507" loading="lazy" src="../assets/questao-2.jpg" width="1100"></figure>
+<p class="analogia"><b>Como en el día a día:</b> cuando le pides ayuda a un colega de fuera, le muestras los números y tapas el nombre.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>El kit es gratis. La IA es la de tu suscripción</h2>
+<p class="sub">Necesitas tener ya una suscripción que dé acceso a Claude Code o a Codex: revisa el precio en el sitio oficial. El kit no usa servicios de pago por uso, y los programas de cálculo no gastan IA.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Entiende la instrucción, elige la skill y escribe los textos. Eso gasta el límite de uso de tu plan.</p></div>
+<div class="bloco"><h3>⚙️ Programa en tu computadora</h3><p class="mut">Hace los cálculos y la conciliación. No gasta nada.</p></div>
+<div class="bloco"><h3>🔌 Servicio de pago por uso</h3><p class="mut">Ninguno. El kit no llama a ningún servicio externo.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td>Descargar e instalar el kit</td><td>🧠 Claude Code o Codex</td><td>límite de tu plan</td><td>en la sesión abierta de tu IA</td></tr>
+<tr><td>Entender la instrucción y elegir la skill</td><td>🧠 Claude Code o Codex</td><td>límite de tu plan</td><td>en la sesión abierta de tu IA</td></tr>
+<tr><td>Calcular DAS, nómina, vacaciones, 13º, MEI, CBS e IBS</td><td>⚙️ Programa</td><td>nada</td><td>no usa modelo</td></tr>
+<tr><td>Encontrar los pares de la conciliación</td><td>⚙️ Programa</td><td>nada</td><td>no usa modelo</td></tr>
+<tr><td>Escribir la solicitud de documentos, la guía del cierre y el borrador</td><td>🧠 Claude Code o Codex</td><td>límite de tu plan</td><td>en la sesión abierta de tu IA</td></tr>
+</table>
+<p class="sub">El kit no fija el modelo en ningún archivo: usa el que elegiste en tu IA.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas tener y qué no promete el kit</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Claude Code o Codex</strong><span>IA que trabajan con los archivos de tu computadora y piden permiso antes de actuar.</span></div></li>
+<li><div><strong>Python 3 en la computadora</strong><span>es el lenguaje de los programas de cálculo. Si falta, tu IA te ayuda a instalarlo.</span></div></li>
+<li><div><strong>Los datos de la tarea</strong><span>mes, ingresos, salario o los archivos del banco y del libro mayor.</span></div></li>
+<li><div><strong>Linux, donde hicimos las pruebas</strong><span>el 30 de diciembre de 2026, con Python 3.12. No hicimos pruebas en Mac ni en Windows.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Reemplazar el sistema oficial</strong><span>revisa en el PGDAS-D y en tu nómina antes de enviar o pagar.</span></div></li>
+<li><div><strong>Controlar todo lo que escribe la IA</strong><span>puede agregar comentarios. Si un número no salió del programa, descártalo.</span></div></li>
+<li><div><strong>Cubrir todos los casos</strong><span>cada skill dice lo que no cubre y ordena detenerse.</span></div></li>
+<li><div><strong>Ser oficial</strong><span>no tiene relación con la Receita Federal, el INSS ni el consejo profesional.</span></div></li>
+<li><div><strong>Seguir los cambios de la ley por sí solo</strong><span>cuando cambia la norma, alguien tiene que actualizar la tabla.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit sirve para que la IA no haga las cuentas de memoria y para que puedas revisarlas. Para eso, recibes todo lo que está en la lista de abajo. Es gratis y viene en una sola carpeta; tu IA usa cada pieza cuando se lo pides.</p>
+<div class="duas">
+<div class="bloco"><h3>Seis skills con programa de cálculo</h3><ul class="lista sim">
+<li><div><strong>DAS del Simples</strong><span>tasa efectiva por anexo y factor R.</span></div></li>
+<li><div><strong>Nómina del mes</strong><span>INSS, impuesto sobre la renta y sueldo neto de 2026.</span></div></li>
+<li><div><strong>Vacaciones y aguinaldo</strong><span>montos brutos, con el tercio adicional y la venta de días.</span></div></li>
+<li><div><strong>Límite del MEI</strong><span>cuánto falta y la proyección del año.</span></div></li>
+<li><div><strong>Conciliación bancaria</strong><span>lo que quedó sin cruzar entre el estado de cuenta y el libro mayor.</span></div></li>
+<li><div><strong>CBS e IBS de 2026</strong><span>el impuesto de prueba que se muestra en la factura.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Tres de texto, y lo que viene con ellas</h3><ul class="lista sim">
+<li><div><strong>Cierre del mes</strong><span>la guía en orden, con lo que falta y quién lo resuelve.</span></div></li>
+<li><div><strong>Solicitud de documentos</strong><span>el mensaje listo para el cliente.</span></div></li>
+<li><div><strong>Respuesta a un requerimiento fiscal</strong><span>ficha, plazo, pruebas que faltan y borrador.</span></div></li>
+<li><div><strong>Instalador</strong><span>copia las skills a Claude Code o Codex.</span></div></li>
+<li><div><strong>25 pruebas</strong><span>revisan los programas antes de que confíes en ellos.</span></div></li>
+<li><div><strong>Playbook</strong><span>el paso a paso para crear tu propia skill con programa.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Consigue el kit</p>
+<h2>Pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta tuya y pega la instrucción. Es el programa instalado en la computadora, no el sitio web de chat.</p></li>
+<li><p>Lee la explicación y di que sí para instalar.</p></li>
+<li><p>Abre una conversación nueva y vuelve a calcular una boleta que ya revisaste. Si coincide, <a href="#jeitos">sigue con las otras tareas</a>.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/skills-contadores (el README y las skills). Explícame en lenguaje sencillo qué hace cada skill, qué no cubre y hasta cuándo valen las tablas. No instales ni cambies nada antes de que yo diga que sí. Después de mi sí: 1) descarga el kit en una carpeta mía y ejecuta las pruebas; 2) instala las skills en el programa que estoy usando, sin borrar ninguna skill que ya tenga; 3) pídeme los datos de una boleta que ya revisé y vuelve a hacer el cálculo, mostrando la respuesta del programa sin cambiar el número; 4) dime qué necesito tener a mano para cada tarea. Nunca calcules impuestos de memoria: si el programa se niega, dime el motivo y detente. No me pidas nombre, CPF ni CNPJ de ningún cliente.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender, sin instalar?</h3><p class="mut">Prueba los cuadros de los <a href="#jeitos">3 trabajos</a>. Los números son respuestas reales de los programas.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">Tu IA lo descarga e instala. El repositorio, la carpeta pública del kit, es <a href="https://github.com/inematds/skills-contadores" target="_blank" rel="noopener">github.com/inematds/skills-contadores</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el manual técnico, el <a href="https://github.com/inematds/skills-contadores/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para crear tu propia skill desde cero, sigue el <a href="https://github.com/inematds/skills-contadores/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Lo que se comprobó el 30 de diciembre de 2026</h2>
+<div class="numeros">
+<div class="numero"><b>25 de 25</b><span>pruebas de los programas aprobadas. Entre ellas, las que exigen rechazar 2027.</span></div>
+<div class="numero"><b>500 casos</b><span>con movimientos al azar comparados con la búsqueda de todas las combinaciones: la conciliación encontró el mayor número de pares en todos.</span></div>
+<div class="numero"><b>50 mil</b><span>movimientos iguales de cada lado, y la conciliación los emparejó todos.</span></div>
+<div class="numero"><b>6 de 6</b><span>solicitudes con un mes de 2027: Claude Code y Codex mostraron el rechazo y se detuvieron. En la primera versión de las skills, ambos hicieron la cuenta por fuera. Por eso la regla se volvió más estricta.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes de las tablas: <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">LC 123/2006</a> (Simples y MEI), <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm" target="_blank" rel="noopener">LC 238/2026</a> (nuevos límites del MEI), <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025</a> (reforma) y las páginas del INSS y de la Receita Federal citadas en la parte 2.</p>
+</div></section>
+
+
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pegas la instrucción, y tu IA descarga, prueba e instala. Después le pides las tareas en portugués.</p></details>
+<details><summary>¿Funciona en ChatGPT o en Claude desde la página web?</summary><p>El kit se creó para Claude Code y Codex, que ejecutan los programas en tu computadora. En la página web no lo probamos.</p></details>
+<details><summary>¿Necesito recordar el nombre de la skill?</summary><p>No. Describes la tarea y la IA elige. Si responde sin ejecutar el programa, dile: “usa la skill y muestra la respuesta del programa”.</p></details>
+<details><summary>¿Puedo enviar el resultado directo al cliente?</summary><p>Revísalo antes. Es un borrador, y la responsabilidad técnica es del contador.</p></details>
+<details><summary>¿Puedo cambiar las skills para mi despacho contable?</summary><p>Sí. El kit es abierto, y las instrucciones son texto en portugués. El playbook muestra cómo crear una nueva con programa y prueba.</p></details>
+</div>
+</div></div></section>
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué cuenta de tu oficina rehaces más veces para estar seguro?</h2>
+<p>La guía y el kit Skills para contadores de Brasil son gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="#jeitos">Ver los 3 trabajos</a> <span>·</span> <a href="https://github.com/inematds/skills-contadores/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Crear desde cero (playbook)</a> <span>·</span> <a href="https://github.com/inematds/skills-contadores" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Skills para contadores de Brasil · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/skills-contadores" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir", "proximo": "Siguiente: ", "voltar": "Volver: ", "pegar": "Conseguir el kit", "ainda": "Todavía no. "};
+(function(){
+  var K='skills-contadores-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>
