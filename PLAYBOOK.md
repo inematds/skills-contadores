@@ -220,12 +220,12 @@ Conferência: a resposta traz R$ 59.300. Pergunte “qual comando você rodou?�
 
 ## 5. Manutenção e agendamento
 
-Não há nada agendado: a skill só roda quando você pede. O que tem prazo é a tabela. Quando a norma mudar:
+Não há nada agendado: a skill só roda quando você pede. O que tem prazo é a tabela. Quando a norma mudar, volte para a pasta de origem (`cd ../minha-skill`) e:
 
 1. 🧠 Abra a norma na fonte oficial.
 2. 🤖 Mude o teste, depois o programa e a data no comentário do topo.
 3. ⚙️ Rode `python3 -m unittest discover -s tests`.
-4. ⚙️ Atualize a cópia que a IA usa: `ATUALIZAR=1 ./copiar.sh ../teste-mei`. Sem isso, ela continua com a tabela antiga.
+4. ⚙️ Atualize a cópia que a IA usa. No Claude Code: `ATUALIZAR=1 ./copiar.sh ../teste-mei`. No Codex: `ATUALIZAR=1 ./copiar.sh ../teste-mei codex`. Sem isso, ela continua com a tabela antiga.
 5. 🧠 Confira um caso à mão antes de usar com cliente.
 
 Para parar de usar, tire a pasta da skill de dentro de `.claude/skills` ou `.agents/skills`.
