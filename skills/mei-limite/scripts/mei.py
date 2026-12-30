@@ -11,14 +11,19 @@ def limite_anual(ano):
 
 def c(v): return v.quantize(D("0.01"), ROUND_HALF_UP)
 
-def situacao(ano, receitas, inicio=1):
-    """receitas: valores mensais a partir do mês de início, em ordem. inicio: mês de abertura no ano (1 se já existia)."""
+def limite_mensal(ano):
+    limite_anual(ano)
+    return D({2027: "9166.67"}.get(ano) or ("6750.00" if ano <= 2026 else "11666.67"))
+
+def situacao(ano, receitas, abertura=None):
+    """receitas: valores mensais em ordem. abertura: mês de abertura nesse ano; None se o MEI já existia."""
+    inicio = abertura or 1
     rec = [D(str(x)) for x in receitas]
     if not 1 <= inicio <= 12: raise ValueError("início deve ser de 1 a 12")
     meses = 13 - inicio
     if not rec or len(rec) > meses: raise ValueError(f"informe de 1 a {meses} meses de receita")
     if any(x < 0 for x in rec): raise ValueError("receita negativa")
-    lim = limite_anual(ano) if inicio == 1 else c(limite_anual(ano) * meses / 12)
+    lim = limite_anual(ano) if abertura is None else limite_mensal(ano) * meses
     soma = sum(rec); proj = c(soma / len(rec) * meses)
     def classe(v):
         if v <= lim: return "dentro"
@@ -30,12 +35,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--ano", type=int, required=True)
     p.add_argument("--receitas", required=True, help="meses separados por ; ex.: 6000;7500.50")
-    p.add_argument("--inicio", type=int, default=1, help="mês de abertura, se abriu nesse ano")
+    p.add_argument("--abertura", type=int, help="mês de abertura, só se o MEI abriu nesse ano")
     a = p.parse_args()
-    try: r = situacao(a.ano, a.receitas.split(";"), a.inicio)
+    try: r = situacao(a.ano, a.receitas.split(";"), a.abertura)
     except (ValueError, ArithmeticError) as e: sys.exit(f"ERRO: {e}")
     for k, v in r.items(): print(f"{k}: {v}")
     print("Excesso até 20%: sai do MEI no ano seguinte. Acima de 20%: efeito retroativo (janeiro ou abertura).")
-    if a.ano >= 2027: print("LC 238/2026: confira o texto vigente e a regulamentação do CGSN antes de orientar o cliente.")
+    if a.ano >= 2027: print("LC 238/2026: os novos limites dependem da previsão orçamentária (art. 3º). Confira o texto vigente e o CGSN antes de orientar o cliente.")
 
 if __name__ == "__main__": main()

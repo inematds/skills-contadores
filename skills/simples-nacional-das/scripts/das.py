@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """DAS do Simples Nacional. Tabelas: LC 123/2006, Anexos I a V (redação LC 155/2016)."""
 import argparse, sys
-from decimal import Decimal as D, ROUND_HALF_UP
+import re
+from decimal import Decimal as D, ROUND_HALF_UP, ROUND_DOWN
 
 VALIDO = ("2018-01", "2026-12")  # a LC 214/2025 muda os anexos a partir de 2027
 TETOS = [180000, 360000, 720000, 1800000, 3600000, 4800000]
@@ -16,17 +17,21 @@ ANEXOS = {  # (alíquota nominal %, parcela a deduzir) por faixa
 def calcular(competencia, rbt12, receita, anexo=None, folha12=None):
     """folha12 só se a atividade for sujeita ao fator R; nesse caso não informe anexo."""
     rbt12, receita = D(str(rbt12)), D(str(receita))
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", competencia):
+        raise ValueError("competência no formato AAAA-MM")
     if not VALIDO[0] <= competencia <= VALIDO[1]:
         raise ValueError(f"competência {competencia} fora da validade das tabelas ({VALIDO[0]} a {VALIDO[1]})")
     if receita < 0 or rbt12 < 0:
         raise ValueError("receita e RBT12 não podem ser negativos")
     if rbt12 > 3600000:
-        raise ValueError("RBT12 acima do sublimite de R$ 3.600.000: ICMS e ISS saem do DAS; este script não calcula esse caso")
+        raise ValueError("RBT12 acima de R$ 3.600.000: este script não calcula. O tratamento do ICMS e do ISS depende da receita acumulada no ano; confira o sublimite no PGDAS-D")
     fator_r = None
     if folha12 is not None:
         if anexo: raise ValueError("informe o anexo OU a folha (fator R), não os dois")
         if rbt12 == 0: raise ValueError("fator R com RBT12 zero segue regra de início de atividade; calcule à parte")
-        fator_r = D(str(folha12)) / rbt12
+        folha = D(str(folha12))
+        if folha < 0: raise ValueError("folha não pode ser negativa")
+        fator_r = D("0.01") if folha == 0 else folha / rbt12
         anexo = "III" if fator_r >= D("0.28") else "V"
     if anexo not in ANEXOS:
         raise ValueError("anexo deve ser I, II, III, IV ou V")
@@ -49,10 +54,10 @@ def main():
         r = calcular(a.competencia, a.rbt12, a.receita, a.anexo, a.folha12)
     except (ValueError, ArithmeticError) as e:
         sys.exit(f"ERRO: {e}")
-    if r["fator_r"] is not None: print(f"Fator R: {r['fator_r']*100:.2f}%")
+    if r["fator_r"] is not None: print(f"Fator R: {(r['fator_r']*100).quantize(D('0.01'), ROUND_DOWN)}%")
     print(f"Anexo {r['anexo']}, faixa {r['faixa']}: nominal {r['nominal']*100:.2f}%, a deduzir {r['deduzir']:.2f}")
     print(f"Alíquota efetiva: {r['efetiva']*100:.4f}%")
     print(f"DAS: R$ {r['das']:.2f}")
-    print("Rascunho. Não considera ST, monofásico, ISS retido, exportação nem início de atividade. Confira no PGDAS-D.")
+    print("Rascunho. Não considera ST, monofásico, ISS retido, locação de bens móveis (sai sem o ISS), exportação, sublimite pela receita do ano nem início de atividade. Confira no PGDAS-D.")
 
 if __name__ == "__main__": main()

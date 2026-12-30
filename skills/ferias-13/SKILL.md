@@ -7,11 +7,13 @@ description: >-
 # ferias-13
 
 ## Peça
-Salário (somando a média das variáveis), meses trabalhados no ano (13º), faltas injustificadas no período aquisitivo e se vai vender 1/3 das férias.
+Salário (somando a média das variáveis), meses do ano com 15 dias ou mais de serviço (13º), faltas injustificadas no período aquisitivo e se vai vender 1/3 das férias.
 
 ## Rode
 `python3 <pasta-desta-skill>/scripts/ferias13.py ferias --salario 3000 --faltas 0 --abono`
 `python3 <pasta-desta-skill>/scripts/ferias13.py 13 --salario 3000 --meses 7`
+
+O adiantamento do 13º (1ª parcela) é metade do salário do mês anterior (Lei 4.749/1965, art. 2º), ajustada a quem foi admitido no ano; o programa não o calcula.
 
 ## Entregue
 Cada parcela em linha, o total bruto e o aviso de que INSS, IRRF e FGTS ainda faltam. Confira a convenção coletiva.

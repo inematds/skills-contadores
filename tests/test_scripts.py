@@ -23,12 +23,12 @@ class Das(unittest.TestCase):
 
 class Folha(unittest.TestCase):
     def test_inss_teto(self):
-        self.assertEqual(inss(D("20000")), D("988.09"))
+        self.assertEqual(inss(D("20000")), D("988.07"))
     def test_isento_ate_5000(self):
         self.assertEqual(folha("2026-12", 5000)["irrf"], D("0"))
-    def test_sem_reducao_acima_7350(self):  # base 8000-921.51 = 7078.49
+    def test_sem_reducao_acima_7350(self):  # base 8000-921.50 = 7078.50
         r = folha("2026-12", 8000)
-        self.assertEqual((r["reducao"], r["irrf"]), (D(0), D("1037.85")))
+        self.assertEqual((r["reducao"], r["irrf"]), (D(0), D("1037.86")))
     def test_faixa_com_reducao(self):
         r = folha("2026-12", 6000)
         self.assertEqual(r["reducao"], D("179.75"))
@@ -51,7 +51,8 @@ class Mei(unittest.TestCase):
         self.assertEqual(situacao(2026, [97200])["hoje"], "excesso até 20%")
         self.assertEqual(situacao(2026, [97201])["hoje"], "excesso acima de 20%")
     def test_proporcional(self):
-        self.assertEqual(situacao(2026, [100], inicio=7)["limite"], D("40500.00"))
+        self.assertEqual(situacao(2026, [100], abertura=7)["limite"], D("40500.00"))
+        self.assertEqual(situacao(2027, [100], abertura=7)["limite"], D("55000.02"))
 
 class Reforma(unittest.TestCase):
     def test_destaque(self):
@@ -69,5 +70,19 @@ class Concilia(unittest.TestCase):
     def test_valor(self):
         self.assertEqual(valor("R$ 1.234,56"), D("1234.56"))
         with self.assertRaises(ValueError): valor("1.234")
+
+class Revisao(unittest.TestCase):
+    def test_entradas_invalidas(self):
+        for f in (lambda: calcular("2026-00",1,1,"I"), lambda: folha("2026-010",1), lambda: destaque("2026-99-99",1),
+                  lambda: ferias(-1), lambda: valor("1.2,34"), lambda: conciliar([],[],-1),
+                  lambda: calcular("2026-01",100,1,folha12=-1), lambda: folha("2026-12",6000,pensao=7000),
+                  lambda: folha("2026-12",3000,pagamento="2027-01")):
+            with self.assertRaises(ValueError): f()
+    def test_irrf_ate_10_dispensado(self):
+        r = folha("2026-12", 5010)
+        self.assertEqual((r["irrf"], r["dispensado"]), (D(0), True))
+    def test_maximo_de_pares(self):
+        x = lambda d: {"data": dia(d), "valor": D(100), "historico": ""}
+        self.assertEqual(len(conciliar([x("03/12/2026"), x("05/12/2026")], [x("01/12/2026"), x("03/12/2026")])[0]), 2)
 
 if __name__ == "__main__": unittest.main()

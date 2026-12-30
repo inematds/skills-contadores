@@ -6,6 +6,8 @@
 
 Um conjunto de instruções prontas (skills) que ensina a sua IA a fazer tarefas do escritório: DAS do Simples, INSS e IRRF da folha, férias e 13º, limite do MEI, conciliação bancária, destaque de CBS/IBS, fechamento do mês, cobrança de documentos e resposta a intimação. Onde há conta, um programa em Python calcula e se recusa a usar tabela vencida. É gratuito, não é oficial e não substitui o contador.
 
+**Siglas:** DAS é a guia única do Simples Nacional; INSS, a previdência; IRRF, o imposto de renda retido na folha; CBS e IBS, os tributos novos da reforma.
+
 ## Peça para a sua IA
 
 ```
@@ -42,12 +44,12 @@ Conferidas nas fontes oficiais em 30/12/2026. Cada `SKILL.md` cita a sua.
 |---|---|
 | INSS e IRRF | competências de 2026 (o programa recusa 2027) |
 | DAS | competências até 12/2026 (a LC 214/2025 muda os anexos em 2027) |
-| Limite do MEI | 2026, 2027 e 2028 em diante (LC 238/2026) |
+| Limite do MEI | 2026; 2027 e 2028 em diante pela LC 238/2026, condicionada à previsão no orçamento (art. 3º) |
 | CBS/IBS de teste | só 2026 |
 
 ## Limites
 
-O DAS não trata ST, monofásico, ISS retido, exportação, início de atividade nem RBT12 acima de R$ 3,6 milhões. A folha não trata 13º, férias, rescisão nem pró-labore. Todo resultado é rascunho: confira no sistema oficial antes de transmitir ou pagar.
+O DAS não trata locação de bens móveis, ST (substituição tributária), monofásico (imposto cobrado uma só vez na cadeia), monofásico, ISS retido, exportação, início de atividade nem RBT12 acima de R$ 3,6 milhões. A folha não trata 13º, férias, rescisão nem pró-labore. Todo resultado é rascunho: confira no sistema oficial antes de transmitir ou pagar.
 
 ---
 

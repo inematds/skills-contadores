@@ -7,7 +7,7 @@ description: >-
 # mei-limite
 
 ## Peça
-Ano, receita bruta mês a mês e o mês de abertura, se abriu no ano.
+Ano, receita bruta mês a mês e, só se o MEI abriu nesse ano, `--abertura <mês>`.
 
 ## Rode
 `python3 <pasta-desta-skill>/scripts/mei.py --ano 2026 --receitas "6000;7500;8200"`
@@ -16,7 +16,7 @@ Ano, receita bruta mês a mês e o mês de abertura, se abriu no ano.
 Limite, acumulado, quanto resta, projeção do ano e o efeito: excesso até 20% sai no ano seguinte; acima de 20% é retroativo. Diga que a projeção é média simples e erra em negócio sazonal.
 
 ## Pare e avise
-Para 2027 em diante, confira o texto vigente da LC 238/2026 e a regulamentação do CGSN. MEI caminhoneiro tem limite próprio e não está no script.
+Para 2027 em diante (os limites novos dependem de previsão orçamentária, art. 3º), confira o texto vigente da LC 238/2026 e a regulamentação do CGSN. MEI caminhoneiro tem limite próprio e não está no script.
 
 Fontes: LC 123/2006, art. 18-A; LC 238/2026, https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm
 

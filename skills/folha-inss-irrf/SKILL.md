@@ -7,13 +7,15 @@ description: >-
 # folha-inss-irrf
 
 ## Peça
-Competência, salário bruto tributável do mês, número de dependentes e pensão alimentícia, se houver.
+Competência (mês trabalhado, rege o INSS), mês do pagamento (rege o IRRF), salário bruto tributável do mês, número de dependentes e pensão alimentícia, se houver.
 
 ## Rode
-`python3 <pasta-desta-skill>/scripts/folha.py --competencia 2026-12 --bruto 6000 --dependentes 1`
+`python3 <pasta-desta-skill>/scripts/folha.py --competencia 2026-11 --pagamento 2026-12 --bruto 6000 --dependentes 1`
 
 ## Entregue
 INSS, dedução usada (legal ou simplificada), base, IRRF antes e depois da redução e líquido. Compare com o sistema de folha e aponte a diferença, se existir.
+
+O INSS é truncado faixa a faixa; sistema que usa a parcela a deduzir pode diferir em centavos (no teto, R$ 988,07 x R$ 988,09). IRRF de até R$ 10,00 não é retido.
 
 ## Pare e avise
 13º, férias, rescisão, pró-labore, autônomo e mais de um vínculo seguem regra própria e não estão no script. Competência fora de 2026: as tabelas venceram.

@@ -6,6 +6,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 def c(v): return v.quantize(D("0.01"), ROUND_HALF_UP)
 
 def decimo(salario, meses):
+    if D(str(salario)) < 0: raise ValueError("salário não pode ser negativo")
     if not 0 <= meses <= 12: raise ValueError("meses deve ser de 0 a 12 (mês com 15 dias ou mais conta)")
     return c(D(str(salario)) * meses / 12)
 
@@ -17,6 +18,7 @@ def dias_direito(faltas):
 
 def ferias(salario, faltas=0, abono=False):
     s, dias = D(str(salario)), dias_direito(faltas)
+    if s < 0: raise ValueError("salário não pode ser negativo")
     vendidos = dias // 3 if abono else 0
     gozo = c(s * (dias - vendidos) / 30); terco = c(gozo / 3)
     v_abono = c(s * vendidos / 30); terco_abono = c(v_abono / 3)
@@ -34,7 +36,7 @@ def main():
     try:
         if a.tipo == "13":
             v = decimo(a.salario, a.meses)
-            print(f"13º bruto ({a.meses}/12): R$ {v}\n1ª parcela (metade, sem descontos): R$ {c(v/2)}")
+            print(f"13º bruto ({a.meses}/12): R$ {v}\nO adiantamento (1ª parcela) tem outra base e não é calculado aqui.")
         else:
             for k, v in ferias(a.salario, a.faltas, a.abono).items(): print(f"{k}: {v}")
     except (ValueError, ArithmeticError) as e: sys.exit(f"ERRO: {e}")

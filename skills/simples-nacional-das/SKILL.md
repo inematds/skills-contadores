@@ -9,6 +9,8 @@ description: >-
 ## Peça
 Competência, RBT12, receita do mês separada por anexo e, se a atividade for sujeita ao fator R, a folha de 12 meses (salários, pró-labore, CPP recolhida e FGTS; LC 123, art. 18, § 24).
 
+Termos: DAS é a guia única do Simples; PGDAS-D é o programa oficial que a gera; RBT12 é a receita bruta dos 12 meses anteriores; CPP é a contribuição previdenciária patronal. Cliente no regime de caixa: a receita do mês é a recebida (o RBT12 segue por competência).
+
 ## Rode (um comando por anexo)
 `python3 <pasta-desta-skill>/scripts/das.py --competencia 2026-11 --rbt12 720000 --receita 60000 --anexo I`
 Atividade do fator R: troque `--anexo` por `--folha12 210000`.
@@ -17,7 +19,7 @@ Atividade do fator R: troque `--anexo` por `--folha12 210000`.
 Tabela por anexo (receita, faixa, alíquota efetiva, DAS), o total e o que conferir no PGDAS-D.
 
 ## Pare e avise
-RBT12 acima de R$ 3,6 milhões, menos de 12 meses de atividade, ST, monofásico, ISS retido ou exportação: o script não trata. Competência de 2027 em diante: a LC 214/2025 muda os anexos; atualize as tabelas antes.
+Locação de bens móveis (usa o Anexo III sem a parte do ISS), RBT12 ou receita do ano acima de R$ 3,6 milhões, menos de 12 meses de atividade, ST, monofásico, ISS retido ou exportação: o script não trata. Competência de 2027 em diante: a LC 214/2025 muda os anexos; atualize as tabelas antes.
 
 Fonte: LC 123/2006, Anexos I a V, https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
 

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Concilia extrato x razão (CSV com cabeçalho data;valor;historico). Só leitura."""
-import argparse, csv, sys
+import argparse, csv, re, sys
 from datetime import date, datetime
 from decimal import Decimal as D
 
 def valor(t):
     t = t.strip().replace("R$", "").replace(" ", "")
-    if "," in t: t = t.replace(".", "").replace(",", ".")
+    if "," in t:
+        if not re.fullmatch(r"-?(\d+|\d{1,3}(\.\d{3})+),\d{1,2}", t): raise ValueError(f"valor inválido '{t}'")
+        t = t.replace(".", "").replace(",", ".")
     elif t.count(".") > 1 or (t.count(".") == 1 and len(t.split(".")[1]) == 3):
         raise ValueError(f"valor ambíguo '{t}': use vírgula nos centavos")
     return D(t)
@@ -25,13 +27,21 @@ def ler(caminho):
         return [{"data": dia(x["data"]), "valor": valor(x["valor"]), "historico": x.get("historico") or ""} for x in r]
 
 def conciliar(extrato, razao, dias=2):
-    """Par = mesmo valor e datas a até `dias`. Pareia primeiro as datas mais próximas, um para um."""
-    cand = sorted((abs((e["data"]-r["data"]).days), i, j) for i, e in enumerate(extrato)
-                  for j, r in enumerate(razao) if e["valor"] == r["valor"] and abs((e["data"]-r["data"]).days) <= dias)
-    ui, uj, pares = set(), set(), []
-    for _, i, j in cand:
-        if i not in ui and j not in uj: ui.add(i); uj.add(j); pares.append((extrato[i], razao[j]))
-    return (pares, [e for i, e in enumerate(extrato) if i not in ui], [r for j, r in enumerate(razao) if j not in uj])
+    """Mesmo valor, datas a até `dias`, um para um. Faz o maior número de pares possível, preferindo datas próximas."""
+    if dias < 0: raise ValueError("--dias não pode ser negativo")
+    cand = [sorted((j for j, r in enumerate(razao) if e["valor"] == r["valor"] and abs((e["data"]-r["data"]).days) <= dias),
+                   key=lambda j, e=e: abs((e["data"]-razao[j]["data"]).days)) for e in extrato]
+    dono = {}
+    def tenta(i, visto):
+        for j in cand[i]:
+            if j in visto: continue
+            visto.add(j)
+            if j not in dono or tenta(dono[j], visto): dono[j] = i; return True
+        return False
+    for i in sorted(range(len(extrato)), key=lambda i: extrato[i]["data"]): tenta(i, set())
+    pares = [(extrato[i], razao[j]) for j, i in dono.items()]
+    ui = set(dono.values())
+    return (pares, [e for i, e in enumerate(extrato) if i not in ui], [r for j, r in enumerate(razao) if j not in dono])
 
 def main():
     p = argparse.ArgumentParser()
