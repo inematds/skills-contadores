@@ -106,9 +106,9 @@ class Revisao(unittest.TestCase):
                     n, k = melhor(e, r, janela, i+1, usados | {j})
                     res = max(res, (n+1, k + (d == 0)))
             return res
-        for _ in range(400):
+        for _ in range(500):
             janela = random.randint(0, 3)
-            e, r = ([{"data": date(2026, 12, random.randint(1, 9)), "valor": D(1)} for _ in range(random.randint(0, 6))] for _ in "er")
+            e, r = ([{"data": date(2026, 12, random.randint(1, 9)), "valor": D(1)} for _ in range(random.randint(0, 7))] for _ in "er")
             pares = conciliar(e, r, janela)[0]
             self.assertEqual((len(pares), sum(a["data"] == b["data"] for a, b in pares)), melhor(e, r, janela))
     def test_maximo_de_pares(self):

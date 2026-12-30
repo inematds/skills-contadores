@@ -26,42 +26,50 @@ def ler(caminho):
             raise ValueError(f"{caminho}: cabeçalho precisa ter data;valor;historico")
         return [{"data": dia(x["data"]), "valor": valor(x["valor"]), "historico": x.get("historico") or ""} for x in r]
 
-def _em_ordem(extrato, razao, es, rs, dias):
-    """es e rs ordenados por data. Janela de mesma largura: parear em ordem dá o máximo de pares."""
-    pares, a, b = [], 0, 0
-    while a < len(es) and b < len(rs):
-        d = (razao[rs[b]]["data"] - extrato[es[a]]["data"]).days
-        if d < -dias: b += 1
-        elif d > dias: a += 1
-        else: pares.append((es[a], rs[b])); a += 1; b += 1
-    return pares
+def _fluxo(qe, qr, dias):
+    """Fluxo máximo de custo mínimo entre datas (qe/qr: data -> quantidade). Devolve {(data_e, data_r): pares}.
+    Custo por par: data diferente pesa mais que qualquer soma de dias; assim, data exata vem antes."""
+    de, dr = sorted(qe), sorted(qr)
+    fim = len(de) + len(dr) + 1
+    g = [[] for _ in range(fim + 1)]
+    def aresta(u, v, cap, custo):
+        g[u].append([v, cap, custo, len(g[v])]); g[v].append([u, 0, -custo, len(g[u]) - 1])
+        return g[u][-1]
+    for i, d in enumerate(de): aresta(0, 1 + i, qe[d], 0)
+    for j, d in enumerate(dr): aresta(1 + len(de) + j, fim, qr[d], 0)
+    ligas = []
+    for i, x in enumerate(de):
+        for j, y in enumerate(dr):
+            d = abs((x - y).days)
+            if d <= dias:
+                cap = min(qe[x], qr[y])
+                ligas.append((x, y, cap, aresta(1 + i, 1 + len(de) + j, cap, d + (10**9 if d else 0))))
+    while True:
+        custo, veio, fila, na_fila = {0: 0}, {}, [0], {0}
+        for u in fila:  # caminho mais barato (Bellman-Ford com fila)
+            na_fila.discard(u)
+            for a in g[u]:
+                if a[1] and custo[u] + a[2] < custo.get(a[0], float("inf")):
+                    custo[a[0]], veio[a[0]] = custo[u] + a[2], (u, a)
+                    if a[0] not in na_fila: fila.append(a[0]); na_fila.add(a[0])
+        if fim not in custo: break
+        caminho, v = [], fim
+        while v: u, a = veio[v]; caminho.append(a); v = u
+        f = min(a[1] for a in caminho)
+        for a in caminho: a[1] -= f; g[a[0]][a[3]][1] += f
+    return {(x, y): cap - a[1] for x, y, cap, a in ligas if cap > a[1]}
 
 def conciliar(extrato, razao, dias=2):
-    """Mesmo valor, datas a até `dias`, um para um. Primeiro o maior número de pares; depois, a data exata."""
+    """Mesmo valor, datas a até `dias`, um para um. Máximo de pares; entre eles, o máximo de datas exatas."""
     if dias < 0: raise ValueError("--dias não pode ser negativo")
     grupos = {}
     for lado, lista in enumerate((extrato, razao)):
-        for n, x in enumerate(lista): grupos.setdefault(x["valor"], ([], []))[lado].append(n)
+        for n, x in enumerate(lista): grupos.setdefault(x["valor"], ({}, {}))[lado].setdefault(x["data"], []).append(n)
     indices = []
     for es, rs in grupos.values():
-        es.sort(key=lambda n: extrato[n]["data"]); rs.sort(key=lambda n: razao[n]["data"])
-        total = len(_em_ordem(extrato, razao, es, rs, dias))
-        por_dia = ({}, {})
-        for n in es: por_dia[0].setdefault(extrato[n]["data"], []).append(n)
-        for n in rs: por_dia[1].setdefault(razao[n]["data"], []).append(n)
-        fixos = []
-        for data in sorted(set(por_dia[0]) & set(por_dia[1])):
-            a, b = por_dia[0][data], por_dia[1][data]
-            baixo, alto = 0, min(len(a), len(b))  # quantos pares desta data cabem sem perder par no total
-            while baixo < alto:
-                k = (baixo + alto + 1) // 2
-                fora_a, fora_b = set(a[:k]), set(b[:k])
-                resto = _em_ordem(extrato, razao, [n for n in es if n not in fora_a], [n for n in rs if n not in fora_b], dias)
-                if len(fixos) + k + len(resto) == total: baixo = k
-                else: alto = k - 1
-            fixos += list(zip(a[:baixo], b[:baixo]))
-            es = [n for n in es if n not in set(a[:baixo])]; rs = [n for n in rs if n not in set(b[:baixo])]
-        indices += fixos + _em_ordem(extrato, razao, es, rs, dias)
+        usar = _fluxo({d: len(v) for d, v in es.items()}, {d: len(v) for d, v in rs.items()}, dias)
+        for (x, y), k in sorted(usar.items()):
+            indices += [(es[x].pop(), rs[y].pop()) for _ in range(k)]
     ui, uj = {a for a, _ in indices}, {b for _, b in indices}
     return ([(extrato[a], razao[b]) for a, b in indices],
             [e for n, e in enumerate(extrato) if n not in ui], [r for n, r in enumerate(razao) if n not in uj])
