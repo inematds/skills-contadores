@@ -26,36 +26,33 @@ def ler(caminho):
             raise ValueError(f"{caminho}: cabeçalho precisa ter data;valor;historico")
         return [{"data": dia(x["data"]), "valor": valor(x["valor"]), "historico": x.get("historico") or ""} for x in r]
 
+def _em_ordem(extrato, razao, es, rs, dias):
+    """es e rs ordenados por data. Janela de mesma largura: parear em ordem dá o máximo de pares."""
+    pares, a, b = [], 0, 0
+    while a < len(es) and b < len(rs):
+        d = (razao[rs[b]]["data"] - extrato[es[a]]["data"]).days
+        if d < -dias: b += 1
+        elif d > dias: a += 1
+        else: pares.append((es[a], rs[b])); a += 1; b += 1
+    return pares
+
 def conciliar(extrato, razao, dias=2):
-    """Mesmo valor, datas a até `dias`, um para um, com o maior número de pares possível."""
+    """Mesmo valor, datas a até `dias`, um para um. Primeiro o maior número de pares; depois, a data exata."""
     if dias < 0: raise ValueError("--dias não pode ser negativo")
     grupos = {}
     for lado, lista in enumerate((extrato, razao)):
         for n, x in enumerate(lista): grupos.setdefault(x["valor"], ([], []))[lado].append(n)
-    pares, ui, uj = [], set(), set()
+    indices = []
     for es, rs in grupos.values():
         es.sort(key=lambda n: extrato[n]["data"]); rs.sort(key=lambda n: razao[n]["data"])
-        # programação dinâmica em ordem de data: mais pares primeiro, depois a menor soma de dias
-        n, m = len(es), len(rs)
-        ant, escolha = [(0, 0)] * (m + 1), [bytearray(m + 1) for _ in range(n + 1)]
-        for a in range(1, n + 1):
-            atual = [(0, 0)] * (m + 1)
-            for b in range(1, m + 1):
-                melhor, como = ant[b], 1
-                if atual[b-1] > melhor: melhor, como = atual[b-1], 2
-                d = abs((razao[rs[b-1]]["data"] - extrato[es[a-1]]["data"]).days)
-                if d <= dias and (ant[b-1][0] + 1, ant[b-1][1] - d) > melhor: melhor, como = (ant[b-1][0] + 1, ant[b-1][1] - d), 3
-                atual[b], escolha[a][b] = melhor, como
-            ant = atual
-        a, b = n, m
-        while a and b:
-            como = escolha[a][b]
-            if como == 3:
-                a, b = a - 1, b - 1
-                pares.append((extrato[es[a]], razao[rs[b]])); ui.add(es[a]); uj.add(rs[b])
-            elif como == 2: b -= 1
-            else: a -= 1
-    return (pares, [e for n, e in enumerate(extrato) if n not in ui], [r for n, r in enumerate(razao) if n not in uj])
+        maximo = _em_ordem(extrato, razao, es, rs, dias)
+        exatos = _em_ordem(extrato, razao, es, rs, 0)
+        ea, ra = {a for a, _ in exatos}, {b for _, b in exatos}
+        resto = _em_ordem(extrato, razao, [n for n in es if n not in ea], [n for n in rs if n not in ra], dias)
+        indices += exatos + resto if len(exatos) + len(resto) == len(maximo) else maximo
+    ui, uj = {a for a, _ in indices}, {b for _, b in indices}
+    return ([(extrato[a], razao[b]) for a, b in indices],
+            [e for n, e in enumerate(extrato) if n not in ui], [r for n, r in enumerate(razao) if n not in uj])
 
 def main():
     p = argparse.ArgumentParser()
