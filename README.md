@@ -1,6 +1,16 @@
 # Skills para contadores
 
+[![Skills para contadores: pare de refazer a conta que a IA fez de cabeça](guia/assets/banner.jpg)](https://inematds.github.io/skills-contadores/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
 **Peça a conta à IA e receba o número calculado por programa, não de cabeça.** 9 skills para Claude Code e Codex, para a rotina de um escritório contábil brasileiro.
+
+## 📖 Guia de uso
+
+Passo a passo em linguagem simples: **https://inematds.github.io/skills-contadores/guia/**
+
+Quer criar a sua própria skill com programa e teste? Siga o **[playbook, da pasta vazia ao resultado](PLAYBOOK.md)**.
 
 ## O que é
 
@@ -34,7 +44,7 @@ Este kit serve para tirar a conta da cabeça da IA e deixar o rastro para o cont
 | `cobranca-documentos` | mensagem ao cliente | não |
 | `resposta-intimacao` | ficha, prazo, provas e minuta | não |
 
-Vem junto: instalador e testes dos programas.
+Vem junto: instalador, 24 testes dos programas e o [playbook](PLAYBOOK.md) para criar a sua própria skill.
 
 ## Validade das tabelas
 
@@ -50,7 +60,7 @@ Conferidas nas fontes oficiais em 30/12/2026. Cada `SKILL.md` cita a sua.
 
 ## Limites
 
-O DAS não trata locação de bens móveis, ST (substituição tributária), monofásico (imposto cobrado uma só vez na cadeia), ISS retido, exportação, início de atividade nem RBT12 acima de R$ 3,6 milhões. A folha não trata 13º, férias, rescisão nem pró-labore. Todo resultado é rascunho: confira no sistema oficial antes de transmitir ou pagar.
+O DAS não trata locação de bens móveis, ST (substituição tributária), monofásico (imposto cobrado uma só vez na cadeia), ISS retido, exportação, início de atividade nem RBT12 acima de R$ 3,6 milhões. A folha não trata 13º, férias, rescisão nem pró-labore. Quando o programa recusa, a skill manda a IA parar, mas uma IA pode desobedecer: número que não veio do programa não serve. Todo resultado é rascunho: confira no sistema oficial antes de transmitir ou pagar.
 
 ---
 

@@ -22,6 +22,7 @@ Antes de calcular, identifique o regime: combustível e biocombustível do regim
 Fonte: LC 214/2025, https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm
 
 ## Sempre
+- Se o programa responder `ERRO`, mostre a mensagem, diga o que falta e pare. Não faça a conta por fora, nem com tabela que você encontrou, nem como estimativa.
 - Responda em português, curto. Entregue rascunho para o contador revisar; a responsabilidade técnica é dele.
 - Antes de usar número de cliente, confirme a competência. Não invente dado que faltar: pergunte.
 - Não envie dados do cliente a serviço externo e não transmita declaração nem pague guia.

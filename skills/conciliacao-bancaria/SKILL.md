@@ -23,6 +23,7 @@ CSV é a planilha salva como texto; OFX é o arquivo de extrato que o banco expo
 Quantos pares, as duas listas de sobras com soma e, para cada sobra relevante, a causa provável marcada como hipótese (tarifa sem lançamento, cheque em trânsito, lançamento duplicado, data trocada). Nunca lance nada sozinho.
 
 ## Sempre
+- Se o programa responder `ERRO`, mostre a mensagem, diga o que falta e pare. Não faça a conta por fora, nem com tabela que você encontrou, nem como estimativa.
 - Responda em português, curto. Entregue rascunho para o contador revisar; a responsabilidade técnica é dele.
 - Antes de usar número de cliente, confirme a competência. Não invente dado que faltar: pergunte.
 - Não envie dados do cliente a serviço externo e não transmita declaração nem pague guia.

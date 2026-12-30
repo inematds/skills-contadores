@@ -23,6 +23,7 @@ O INSS é truncado faixa a faixa; sistema que usa a parcela a deduzir pode difer
 Fontes: Portaria Interministerial MPS/MF 13/2026 (https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal) e tabelas da Receita Federal 2026 (https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026).
 
 ## Sempre
+- Se o programa responder `ERRO`, mostre a mensagem, diga o que falta e pare. Não faça a conta por fora, nem com tabela que você encontrou, nem como estimativa.
 - Responda em português, curto. Entregue rascunho para o contador revisar; a responsabilidade técnica é dele.
 - Antes de usar número de cliente, confirme a competência. Não invente dado que faltar: pergunte.
 - Não envie dados do cliente a serviço externo e não transmita declaração nem pague guia.

@@ -21,6 +21,7 @@ Para 2027 em diante (os limites novos dependem de previsão orçamentária, art.
 Fontes: LC 123/2006, art. 18-A; LC 238/2026, https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm
 
 ## Sempre
+- Se o programa responder `ERRO`, mostre a mensagem, diga o que falta e pare. Não faça a conta por fora, nem com tabela que você encontrou, nem como estimativa.
 - Responda em português, curto. Entregue rascunho para o contador revisar; a responsabilidade técnica é dele.
 - Antes de usar número de cliente, confirme a competência. Não invente dado que faltar: pergunte.
 - Não envie dados do cliente a serviço externo e não transmita declaração nem pague guia.
