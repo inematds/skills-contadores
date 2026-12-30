@@ -11,6 +11,12 @@ IRRF = [("2428.80","0","0"),("2826.65","0.075","182.16"),("3751.05","0.15","394.
         ("4664.68","0.225","675.49"),(None,"0.275","908.73")]
 DEPENDENTE, SIMPLIFICADO = D("189.59"), D("607.20")
 
+def num(v):
+    """Só 6000 ou 6000.50: '6.000' viraria 6 sem ninguém perceber."""
+    if not re.fullmatch(r"-?\d+(\.\d{1,2})?", str(v).strip()):
+        raise ValueError(f"valor '{v}': escreva sem ponto de milhar e com ponto nos centavos, ex.: 6000.50")
+    return D(str(v).strip())
+
 def c(v, modo=ROUND_HALF_UP): return v.quantize(D("0.01"), modo)
 
 def inss(salario):
@@ -24,7 +30,7 @@ def inss(salario):
 def calcular(competencia, bruto, dependentes=0, pensao=0, pagamento=None):
     """competencia rege o INSS; pagamento (mês em que se paga) rege o IRRF."""
     pagamento = pagamento or competencia
-    bruto, pensao = D(str(bruto)), D(str(pensao))
+    bruto, pensao = num(bruto), num(pensao)
     for m in (competencia, pagamento):
         if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m): raise ValueError("mês no formato AAAA-MM")
     if not VALIDO[0] <= pagamento <= VALIDO[1]:

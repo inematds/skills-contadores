@@ -14,6 +14,8 @@ Antes de calcular, identifique o regime: combustível e biocombustível do regim
 ## Rode
 `python3 <pasta-desta-skill>/scripts/destaque.py --data 2026-12-15 --base 1000`
 
+Escreva os valores sem ponto de milhar e com ponto nos centavos: 6.000,50 vira `6000.50`.
+
 ## O que dizer ao cliente
 - 2026: valores de teste. Quem cumpre as obrigações acessórias fica dispensado de recolher (art. 348, § 1º); o que for recolhido compensa com PIS e Cofins (art. 348, I).
 - Simples Nacional: as alíquotas de teste não se aplicam (art. 348, III, c).

@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Destaque de CBS 0,9% e IBS 0,1% no ano de teste (LC 214/2025, arts. 343, 346 e 348)."""
-import argparse, sys
+import argparse, re, sys
 from datetime import date
 from decimal import Decimal as D, ROUND_HALF_UP
+
+def num(v):
+    """Só 6000 ou 6000.50: '6.000' viraria 6 sem ninguém perceber."""
+    if not re.fullmatch(r"-?\d+(\.\d{1,2})?", str(v).strip()):
+        raise ValueError(f"valor '{v}': escreva sem ponto de milhar e com ponto nos centavos, ex.: 6000.50")
+    return D(str(v).strip())
 
 def c(v): return v.quantize(D("0.01"), ROUND_HALF_UP)
 
 def destaque(data, base, reducao=0, simples=False):
-    base, red = D(str(base)), D(str(reducao))
+    base, red = num(base), D(str(reducao))
     if date.fromisoformat(data).year != 2026: raise ValueError("só vale para fatos geradores de 2026")
     if base < 0 or not 0 <= red <= 1: raise ValueError("base >= 0 e redução entre 0 e 1")
     if simples: return {"cbs": D("0.00"), "ibs": D("0.00"), "motivo": "optante do Simples: alíquotas de teste não se aplicam"}

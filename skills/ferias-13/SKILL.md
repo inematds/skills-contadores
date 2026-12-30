@@ -15,6 +15,8 @@ Salário (somando a média das variáveis), meses do ano com 15 dias ou mais de 
 
 O adiantamento do 13º (1ª parcela) é metade do salário do mês anterior (Lei 4.749/1965, art. 2º), ajustada a quem foi admitido no ano; o programa não o calcula.
 
+Escreva os valores sem ponto de milhar e com ponto nos centavos: 6.000,50 vira `6000.50`.
+
 ## Entregue
 Cada parcela em linha, o total bruto e o aviso de que INSS, IRRF e FGTS ainda faltam. Confira a convenção coletiva.
 

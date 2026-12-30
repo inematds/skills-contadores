@@ -12,6 +12,8 @@ Ano, receita bruta mês a mês e, só se o MEI abriu nesse ano, `--abertura <mê
 ## Rode
 `python3 <pasta-desta-skill>/scripts/mei.py --ano 2026 --receitas "6000;7500;8200"`
 
+Escreva os valores sem ponto de milhar e com ponto nos centavos: 6.000,50 vira `6000.50`.
+
 ## Entregue
 Limite, acumulado, quanto resta, projeção do ano e o efeito: excesso até 20% sai no ano seguinte; acima de 20% é retroativo. Diga que a projeção é média simples e erra em negócio sazonal.
 

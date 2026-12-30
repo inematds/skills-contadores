@@ -1,6 +1,6 @@
 # Skills para contadores de Brasil
 
-[![Skills para contadores de Brasil: la cuenta sale de un programa, y tú la revisas](guia/assets/banner-es.jpg)](https://inematds.github.io/skills-contadores/guia/es/)
+[![Skills para contadores de Brasil: deja de rehacer la cuenta que la IA hizo de memoria](guia/assets/banner-es.jpg)](https://inematds.github.io/skills-contadores/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -44,7 +44,7 @@ Este kit sirve para que la IA no haga las cuentas de memoria y para dejar el ras
 | `cobranca-documentos` | mensaje al cliente | no |
 | `resposta-intimacao` | ficha, plazo, pruebas y borrador | no |
 
-También incluye: instalador, 24 pruebas de los programas y el [playbook](PLAYBOOK.es.md) para crear tu propia skill.
+También incluye: instalador, 25 pruebas de los programas y el [playbook](PLAYBOOK.es.md) para crear tu propia skill.
 
 ## Vigencia de las tablas
 

@@ -78,6 +78,13 @@ class Revisao(unittest.TestCase):
                   lambda: calcular("2026-01",100,1,folha12=-1), lambda: folha("2026-12",6000,pensao=7000),
                   lambda: folha("2026-12",3000,pagamento="2027-01")):
             with self.assertRaises(ValueError): f()
+    def test_ponto_de_milhar_e_infinito(self):
+        for v in ("6.000", "6.000,50", "6000,50", "Infinity", "NaN", ""):
+            for f in (lambda: calcular("2026-01", v, 1, "I"), lambda: calcular("2026-01", 1, v, "I"), lambda: calcular("2026-01", 9, 1, folha12=v),
+                      lambda: folha("2026-12", v), lambda: folha("2026-12", 6000, pensao=v), lambda: ferias(v), lambda: decimo(v, 7),
+                      lambda: situacao(2026, [v]), lambda: destaque("2026-12-01", v)):
+                with self.assertRaises(ValueError): f()
+        self.assertEqual(situacao(2026, ["6000.50"])["acumulado"], D("6000.50"))
     def test_irrf_ate_10_dispensado(self):
         r = folha("2026-12", 5010)
         self.assertEqual((r["irrf"], r["dispensado"]), (D(0), True))

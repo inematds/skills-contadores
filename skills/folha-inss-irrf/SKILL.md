@@ -12,6 +12,8 @@ Competência (mês trabalhado, rege o INSS), mês do pagamento (rege o IRRF), sa
 ## Rode
 `python3 <pasta-desta-skill>/scripts/folha.py --competencia 2026-11 --pagamento 2026-12 --bruto 6000 --dependentes 1`
 
+Escreva os valores sem ponto de milhar e com ponto nos centavos: 6.000,50 vira `6000.50`.
+
 ## Entregue
 INSS, dedução usada (legal ou simplificada), base, IRRF antes e depois da redução e líquido. Compare com o sistema de folha e aponte a diferença, se existir.
 

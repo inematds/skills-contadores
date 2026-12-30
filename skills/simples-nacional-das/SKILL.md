@@ -15,6 +15,8 @@ Termos: DAS é a guia única do Simples; PGDAS-D é o programa oficial que a ger
 `python3 <pasta-desta-skill>/scripts/das.py --competencia 2026-11 --rbt12 720000 --receita 60000 --anexo I`
 Atividade do fator R: troque `--anexo` por `--folha12 210000`.
 
+Escreva os valores sem ponto de milhar e com ponto nos centavos: 6.000,50 vira `6000.50`.
+
 ## Entregue
 Tabela por anexo (receita, faixa, alíquota efetiva, DAS), o total e o que conferir no PGDAS-D.
 

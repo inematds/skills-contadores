@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Acompanha o limite de receita do MEI. LC 123/2006 art. 18-A; LC 238/2026 (2027 e 2028)."""
-import argparse, sys
+import argparse, re, sys
 from decimal import Decimal as D, ROUND_HALF_UP
+
+def num(v):
+    """Só 6000 ou 6000.50: '6.000' viraria 6 sem ninguém perceber."""
+    if not re.fullmatch(r"-?\d+(\.\d{1,2})?", str(v).strip()):
+        raise ValueError(f"valor '{v}': escreva sem ponto de milhar e com ponto nos centavos, ex.: 6000.50")
+    return D(str(v).strip())
 
 def limite_anual(ano):
     if ano < 2018: raise ValueError("ano anterior às regras usadas aqui")
@@ -18,7 +24,7 @@ def limite_mensal(ano):
 def situacao(ano, receitas, abertura=None):
     """receitas: valores mensais em ordem. abertura: mês de abertura nesse ano; None se o MEI já existia."""
     inicio = 1 if abertura is None else abertura
-    rec = [D(str(x)) for x in receitas]
+    rec = [num(x) for x in receitas]
     if not 1 <= inicio <= 12: raise ValueError("início deve ser de 1 a 12")
     meses = 13 - inicio
     if not rec or len(rec) > meses: raise ValueError(f"informe de 1 a {meses} meses de receita")

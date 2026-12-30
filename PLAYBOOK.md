@@ -28,7 +28,7 @@ A skill desta página é menor que a `mei-limite` do kit, para caber na leitura.
 
 ```
 minha-skill/
-├── instalar.sh                      copia a skill para a pasta de um projeto
+├── copiar.sh                        copia a skill para a pasta de um projeto
 ├── skills/limite-mei/
 │   ├── SKILL.md                     o que perguntar, o que rodar, quando parar
 │   └── scripts/limite.py            a conta, com o ano em que ela vale
@@ -36,6 +36,8 @@ minha-skill/
 ```
 
 ## 4. Passos
+
+Abra o terminal numa pasta sua. Nos passos com prompt, abra o Claude Code ou o Codex dentro de `minha-skill` e cole o texto. Prefere não usar o prompt? Crie o arquivo com o conteúdo mostrado, no caminho indicado.
 
 ### Passo 1: criar as pastas
 
@@ -54,7 +56,7 @@ Objetivo: dizer o que é certo antes de existir conta. Quem faz: 🤖 Claude Cod
 Prompt:
 
 ```
-Crie tests/test_limite.py com unittest para a função situacao(ano, receitas), que ainda não existe, em skills/limite-mei/scripts/limite.py. Casos: em 2026 o limite é 81000; 97200 é "excesso até 20%" e 97201 é "excesso acima de 20%"; receita negativa e ano diferente de 2026 dão ValueError. Não crie o programa ainda.
+Crie tests/test_limite.py com unittest para a função situacao(ano, receitas), que ainda não existe, em skills/limite-mei/scripts/limite.py. Casos: em 2026 o limite é 81000; 97200 é "excesso até 20%" e 97201 é "excesso acima de 20%"; receita negativa, lista vazia, valor com ponto de milhar ("6.000"), "Infinity" e ano diferente de 2026 dão ValueError. Não crie o programa ainda.
 ```
 
 Arquivo `tests/test_limite.py`:
@@ -72,7 +74,7 @@ class Limite(unittest.TestCase):
         self.assertEqual(situacao(2026, [97200])["hoje"], "excesso até 20%")
         self.assertEqual(situacao(2026, [97201])["hoje"], "excesso acima de 20%")
     def test_recusa(self):
-        for args in ((2027, [1000]), (2026, [-1]), (2026, [])):
+        for args in ((2027, [1000]), (2026, [-1]), (2026, []), (2026, ["6.000"]), (2026, ["Infinity"])):
             with self.assertRaises(ValueError): situacao(*args)
 
 if __name__ == "__main__": unittest.main()
@@ -95,14 +97,19 @@ Arquivo `skills/limite-mei/scripts/limite.py`:
 ```python
 #!/usr/bin/env python3
 """Limite anual do MEI. Fonte: LC 123/2006, art. 18-A. Conferido em 30/12/2026."""
-import argparse, sys
+import argparse, re, sys
 from decimal import Decimal as D
 
 LIMITES = {2026: D("81000")}  # só entra ano conferido na fonte oficial
 
+def num(v):
+    if not re.fullmatch(r"-?\d+(\.\d{1,2})?", str(v).strip()):
+        raise ValueError(f"valor '{v}': escreva sem ponto de milhar, ex.: 6000.50")
+    return D(str(v).strip())
+
 def situacao(ano, receitas):
     if ano not in LIMITES: raise ValueError(f"ano {ano} sem limite conferido")
-    rec = [D(str(x)) for x in receitas]
+    rec = [num(x) for x in receitas]
     if not rec or len(rec) > 12: raise ValueError("informe de 1 a 12 meses")
     if any(x < 0 for x in rec): raise ValueError("receita negativa")
     lim, soma = LIMITES[ano], sum(rec)
@@ -146,16 +153,17 @@ description: >-
 # limite-mei
 
 ## Peça
-O ano e a receita bruta mês a mês.
+O ano e a receita bruta mês a mês. Confirme antes da conta: o MEI é caminhoneiro? Abriu neste ano? Se for um dos dois, pare: a regra é outra e o programa não trata.
 
 ## Rode
 `python3 <pasta-desta-skill>/scripts/limite.py --ano 2026 --receitas "6000;7500;8200"`
+Escreva os valores sem ponto de milhar e com ponto nos centavos: 6.000,50 vira `6000.50`.
 
 ## Entregue
 Limite, acumulado, quanto resta e a situação. Mostre a resposta do programa sem mudar o número.
 
 ## Pare e avise
-Se o programa responder `ERRO`, mostre a mensagem e pare. Não faça a conta por fora, nem com tabela que você encontrou. MEI caminhoneiro e MEI aberto no meio do ano têm regra própria.
+Se o programa responder `ERRO`, mostre a mensagem e pare. Não faça a conta por fora, nem com tabela que você encontrou.
 
 Fonte: LC 123/2006, art. 18-A.
 ```
@@ -168,27 +176,29 @@ Conferência: `head -2 skills/limite-mei/SKILL.md` → a segunda linha é `name:
 
 Objetivo: usar a skill sem mexer nas que você já tem. Quem faz: ⚙️ script.
 
-Arquivo `instalar.sh`:
+Arquivo `copiar.sh`:
 
 ```bash
 #!/usr/bin/env bash
-# uso: ./instalar.sh PASTA [claude|codex]
+# uso: ./copiar.sh PASTA [claude|codex]   (ATUALIZAR=1 na frente troca a cópia antiga)
 set -euo pipefail
 case "${2:-claude}" in claude) sub=.claude;; codex) sub=.agents;; *) echo "use claude ou codex" >&2; exit 2;; esac
 destino="${1:?diga a pasta do projeto}/$sub/skills"
 mkdir -p "$destino"
 for s in "$(cd "$(dirname "$0")" && pwd)"/skills/*/; do
   nome="$(basename "$s")"
-  if [ -e "$destino/$nome" ]; then echo "pulei (já existe): $nome"; continue; fi
-  cp -r "$s" "$destino/$nome"; echo "instalei: $nome"
+  if [ -e "$destino/$nome" ] && [ "${ATUALIZAR:-0}" != 1 ]; then echo "pulei (já existe): $nome"; continue; fi
+  mkdir -p "$destino/$nome"; cp -r "$s". "$destino/$nome/"; echo "instalei: $nome"
 done
 ```
 
 ```bash
-chmod +x instalar.sh && mkdir -p ../teste-mei && ./instalar.sh ../teste-mei
+chmod +x copiar.sh && mkdir -p ../teste-mei && ./copiar.sh ../teste-mei
 ```
 
-Para o Codex, acrescente `codex` no fim: `./instalar.sh ../teste-mei codex`.
+Para o Codex, acrescente `codex` no fim: `./copiar.sh ../teste-mei codex`.
+
+Este script é o da sua skill. O `instalar.sh` do kit é outro e tem outras opções.
 
 Conferência: a saída é `instalei: limite-mei`. Rode de novo → `pulei (já existe): limite-mei`
 
@@ -196,13 +206,17 @@ Conferência: a saída é `instalei: limite-mei`. Rode de novo → `pulei (já e
 
 Objetivo: ver a IA achar a skill sozinha. Quem faz: 🧠 você.
 
-Abra o Claude Code ou o Codex dentro de `../teste-mei` e escreva:
-
-```
-Este MEI faturou 6.000, 7.500 e 8.200 de janeiro a março de 2026. Quanto falta para o limite?
+```bash
+cd ../teste-mei && claude      # ou: codex
 ```
 
-Conferência: a resposta traz R$ 59.300. Depois peça o mesmo para 2027: ela tem de dizer que o programa recusou o ano.
+Escreva:
+
+```
+Este MEI não é caminhoneiro e abriu em 2020. Faturou 6.000, 7.500 e 8.200 de janeiro a março de 2026. Quanto falta para o limite?
+```
+
+Conferência: a resposta traz R$ 59.300. Pergunte “qual comando você rodou?”: ela tem de citar o `limite.py`. Depois peça o mesmo para 2027: ela tem de dizer que o programa recusou o ano.
 
 ## 5. Manutenção e agendamento
 
@@ -211,17 +225,19 @@ Não há nada agendado: a skill só roda quando você pede. O que tem prazo é a
 1. 🧠 Abra a norma na fonte oficial.
 2. 🤖 Mude o teste, depois o programa e a data no comentário do topo.
 3. ⚙️ Rode `python3 -m unittest discover -s tests`.
-4. 🧠 Confira um caso à mão antes de usar com cliente.
+4. ⚙️ Atualize a cópia que a IA usa: `ATUALIZAR=1 ./copiar.sh ../teste-mei`. Sem isso, ela continua com a tabela antiga.
+5. 🧠 Confira um caso à mão antes de usar com cliente.
 
 Para parar de usar, tire a pasta da skill de dentro de `.claude/skills` ou `.agents/skills`.
 
 ## 6. Quando der errado
 
-Os quatro primeiros aconteceram neste kit e estão no [FALHAS.md](FALHAS.md).
+Os cinco primeiros aconteceram neste kit e estão no [FALHAS.md](FALHAS.md).
 
 | O que apareceu | Causa | Correção |
 |---|---|---|
 | Entrada inválida virava resultado | o programa não conferia o que recebia | validar antes de calcular, com um teste para cada recusa |
+| `6.000` virava 6 | o ponto de milhar era lido como centavos | aceitar só `6000` ou `6000.50` e recusar o resto |
 | Diferença de centavos no INSS | corte dos centavos só no total | seguir a regra da fonte, faixa a faixa |
 | Conciliação lenta ou com par errado | o método não olhava a data exata primeiro | comparar com a busca de todas as combinações em casos pequenos |
 | O programa recusou 2027 e a IA calculou por fora | o `SKILL.md` não mandava parar | escrever no `SKILL.md`: no `ERRO`, mostrar a mensagem e parar |

@@ -1,6 +1,6 @@
 # Skills for Brazilian accountants
 
-[![Skills for Brazilian accountants: a program does the math, and you check it](guia/assets/banner-en.jpg)](https://inematds.github.io/skills-contadores/guia/en/)
+[![Skills for Brazilian accountants: stop redoing the math AI did in its head](guia/assets/banner-en.jpg)](https://inematds.github.io/skills-contadores/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -54,7 +54,7 @@ This kit takes the math out of the AI's head and leaves a trail for the accounta
 | `cobranca-documentos` | message to the client | no |
 | `resposta-intimacao` | case summary, deadline, evidence, and draft reply | no |
 
-Also included: an installer, 24 tests for the programs, and the [playbook](PLAYBOOK.en.md) for creating your own skill.
+Also included: an installer, 25 tests for the programs, and the [playbook](PLAYBOOK.en.md) for creating your own skill.
 
 ## Table validity
 

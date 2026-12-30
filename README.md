@@ -44,7 +44,7 @@ Este kit serve para tirar a conta da cabeça da IA e deixar o rastro para o cont
 | `cobranca-documentos` | mensagem ao cliente | não |
 | `resposta-intimacao` | ficha, prazo, provas e minuta | não |
 
-Vem junto: instalador, 24 testes dos programas e o [playbook](PLAYBOOK.md) para criar a sua própria skill.
+Vem junto: instalador, 25 testes dos programas e o [playbook](PLAYBOOK.md) para criar a sua própria skill.
 
 ## Validade das tabelas
 

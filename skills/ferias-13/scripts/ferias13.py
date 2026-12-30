@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Valores BRUTOS de férias (CF art. 7º XVII; CLT arts. 130 e 143) e 13º (Lei 4.090/1962). Sem INSS/IRRF."""
-import argparse, sys
+import argparse, re, sys
 from decimal import Decimal as D, ROUND_HALF_UP
+
+def num(v):
+    """Só 6000 ou 6000.50: '6.000' viraria 6 sem ninguém perceber."""
+    if not re.fullmatch(r"-?\d+(\.\d{1,2})?", str(v).strip()):
+        raise ValueError(f"valor '{v}': escreva sem ponto de milhar e com ponto nos centavos, ex.: 6000.50")
+    return D(str(v).strip())
 
 def c(v): return v.quantize(D("0.01"), ROUND_HALF_UP)
 
 def decimo(salario, meses):
-    if D(str(salario)) < 0: raise ValueError("salário não pode ser negativo")
+    if num(salario) < 0: raise ValueError("salário não pode ser negativo")
     if not 0 <= meses <= 12: raise ValueError("meses deve ser de 0 a 12 (mês com 15 dias ou mais conta)")
-    return c(D(str(salario)) * meses / 12)
+    return c(num(salario) * meses / 12)
 
 def dias_direito(faltas):
     if faltas < 0: raise ValueError("faltas não pode ser negativo")
@@ -17,7 +23,7 @@ def dias_direito(faltas):
     return 0
 
 def ferias(salario, faltas=0, abono=False):
-    s, dias = D(str(salario)), dias_direito(faltas)
+    s, dias = num(salario), dias_direito(faltas)
     if s < 0: raise ValueError("salário não pode ser negativo")
     vendidos = dias // 3 if abono else 0
     gozo = c(s * (dias - vendidos) / 30); terco = c(gozo / 3)

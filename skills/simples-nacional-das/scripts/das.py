@@ -14,9 +14,15 @@ ANEXOS = {  # (alíquota nominal %, parcela a deduzir) por faixa
     "V":   [("15.5",0),("18",4500),("19.5",9900),("20.5",17100),("23",62100),("30.5",540000)],
 }
 
+def num(v):
+    """Só 6000 ou 6000.50: '6.000' viraria 6 sem ninguém perceber."""
+    if not re.fullmatch(r"-?\d+(\.\d{1,2})?", str(v).strip()):
+        raise ValueError(f"valor '{v}': escreva sem ponto de milhar e com ponto nos centavos, ex.: 6000.50")
+    return D(str(v).strip())
+
 def calcular(competencia, rbt12, receita, anexo=None, folha12=None):
     """folha12 só se a atividade for sujeita ao fator R; nesse caso não informe anexo."""
-    rbt12, receita = D(str(rbt12)), D(str(receita))
+    rbt12, receita = num(rbt12), num(receita)
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", competencia):
         raise ValueError("competência no formato AAAA-MM")
     if not VALIDO[0] <= competencia <= VALIDO[1]:
@@ -29,7 +35,7 @@ def calcular(competencia, rbt12, receita, anexo=None, folha12=None):
     if folha12 is not None:
         if anexo: raise ValueError("informe o anexo OU a folha (fator R), não os dois")
         if rbt12 == 0: raise ValueError("fator R com RBT12 zero segue regra de início de atividade; calcule à parte")
-        folha = D(str(folha12))
+        folha = num(folha12)
         if folha < 0: raise ValueError("folha não pode ser negativa")
         fator_r = D("0.01") if folha == 0 else folha / rbt12
         anexo = "III" if fator_r >= D("0.28") else "V"
