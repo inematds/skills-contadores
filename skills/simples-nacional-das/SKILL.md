@@ -1,0 +1,27 @@
+---
+name: simples-nacional-das
+description: >-
+  Calcula o DAS do Simples Nacional por anexo, com alíquota efetiva e fator R, por script (competências até 12/2026). Use para DAS, PGDAS-D, RBT12, anexo I a V ou fator R.
+---
+
+# simples-nacional-das
+
+## Peça
+Competência, RBT12, receita do mês separada por anexo e, se a atividade for sujeita ao fator R, a folha de 12 meses (salários, pró-labore, CPP recolhida e FGTS; LC 123, art. 18, § 24).
+
+## Rode (um comando por anexo)
+`python3 <pasta-desta-skill>/scripts/das.py --competencia 2026-11 --rbt12 720000 --receita 60000 --anexo I`
+Atividade do fator R: troque `--anexo` por `--folha12 210000`.
+
+## Entregue
+Tabela por anexo (receita, faixa, alíquota efetiva, DAS), o total e o que conferir no PGDAS-D.
+
+## Pare e avise
+RBT12 acima de R$ 3,6 milhões, menos de 12 meses de atividade, ST, monofásico, ISS retido ou exportação: o script não trata. Competência de 2027 em diante: a LC 214/2025 muda os anexos; atualize as tabelas antes.
+
+Fonte: LC 123/2006, Anexos I a V, https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
+
+## Sempre
+- Responda em português, curto. Entregue rascunho para o contador revisar; a responsabilidade técnica é dele.
+- Antes de usar número de cliente, confirme a competência. Não invente dado que faltar: pergunte.
+- Não envie dados do cliente a serviço externo e não transmita declaração nem pague guia.
