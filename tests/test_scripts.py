@@ -85,6 +85,10 @@ class Revisao(unittest.TestCase):
         x = {"data": dia("01/12/2026"), "valor": D(100), "historico": ""}
         self.assertEqual(len(conciliar([x]*3000, [x]*3000)[0]), 3000)
         with self.assertRaises(ValueError): situacao(2026, [1], abertura=0)
+    def test_prefere_data_exata(self):
+        x = lambda d: {"data": dia(d), "valor": D(100), "historico": ""}
+        pares = conciliar([x("03/12/2026")], [x("01/12/2026"), x("03/12/2026")])[0]
+        self.assertEqual(pares[0][1]["data"].day, 3)
     def test_maximo_de_pares(self):
         x = lambda d: {"data": dia(d), "valor": D(100), "historico": ""}
         self.assertEqual(len(conciliar([x("03/12/2026"), x("05/12/2026")], [x("01/12/2026"), x("03/12/2026")])[0]), 2)

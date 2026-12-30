@@ -35,13 +35,26 @@ def conciliar(extrato, razao, dias=2):
     pares, ui, uj = [], set(), set()
     for es, rs in grupos.values():
         es.sort(key=lambda n: extrato[n]["data"]); rs.sort(key=lambda n: razao[n]["data"])
-        a = b = 0
-        while a < len(es) and b < len(rs):  # janela de mesma largura: parear em ordem de data é o máximo
-            d = (razao[rs[b]]["data"] - extrato[es[a]]["data"]).days
-            if d < -dias: b += 1
-            elif d > dias: a += 1
-            else:
-                pares.append((extrato[es[a]], razao[rs[b]])); ui.add(es[a]); uj.add(rs[b]); a += 1; b += 1
+        # programação dinâmica em ordem de data: mais pares primeiro, depois a menor soma de dias
+        n, m = len(es), len(rs)
+        ant, escolha = [(0, 0)] * (m + 1), [bytearray(m + 1) for _ in range(n + 1)]
+        for a in range(1, n + 1):
+            atual = [(0, 0)] * (m + 1)
+            for b in range(1, m + 1):
+                melhor, como = ant[b], 1
+                if atual[b-1] > melhor: melhor, como = atual[b-1], 2
+                d = abs((razao[rs[b-1]]["data"] - extrato[es[a-1]]["data"]).days)
+                if d <= dias and (ant[b-1][0] + 1, ant[b-1][1] - d) > melhor: melhor, como = (ant[b-1][0] + 1, ant[b-1][1] - d), 3
+                atual[b], escolha[a][b] = melhor, como
+            ant = atual
+        a, b = n, m
+        while a and b:
+            como = escolha[a][b]
+            if como == 3:
+                a, b = a - 1, b - 1
+                pares.append((extrato[es[a]], razao[rs[b]])); ui.add(es[a]); uj.add(rs[b])
+            elif como == 2: b -= 1
+            else: a -= 1
     return (pares, [e for n, e in enumerate(extrato) if n not in ui], [r for n, r in enumerate(razao) if n not in uj])
 
 def main():
