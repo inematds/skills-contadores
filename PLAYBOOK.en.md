@@ -2,9 +2,9 @@
 
 **🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)**
 
-## 1. What you'll build
+## 1. What you will build
 
-A skill that uses a program to calculate the MEI limit. MEI is Brazil's individual microentrepreneur regime, with an annual revenue cap. The program refuses any year without a verified table. A skill is a folder of instructions. Claude Code or Codex reads it when the topic comes up. In the end, you ask in plain language, and your AI answers with the program's number. The same template works for the other skills in this kit.
+A skill that uses a program to calculate the MEI limit. MEI is Brazil's regime for individual micro-entrepreneurs, with an annual revenue cap. The program refuses any year without a verified table. A skill is a folder of instructions that Claude Code or Codex reads when the subject comes up. In the end, you ask in plain language, and your AI answers with the program's number. The same template works for the other skills in this kit.
 
 ```mermaid
 flowchart LR
@@ -16,13 +16,13 @@ flowchart LR
   D -- verified year --> F[Number for you to check]
 ```
 
-The skill on this page is smaller than the kit's `mei-limite`, so it's quick to read. The full version also handles businesses opened mid-year and the limits for 2027 onward.
+The skill on this page is smaller than the kit's `mei-limite`, so it is quick to read. The full version also covers businesses opened mid-year and the limits from 2027 on.
 
 ## 2. Before you start
 
 - **Python 3** (tested with 3.12, on Linux, on December 30, 2026). Standard library only.
 - **Claude Code or Codex**, through your subscription. Check the price on the official website. The program uses no AI.
-- **The regulation, open at the official source.** Here it is LC 123/2006 (a Brazilian Complementary Law), art. 18-A: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
+- **The legal text, open at the official source.** Here it is LC 123/2006, art. 18-A: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
 
 ## 3. The final tree
 
@@ -37,11 +37,11 @@ minha-skill/
 
 ## 4. Steps
 
-Open the terminal in a folder of your own. For steps with a prompt, open Claude Code or Codex inside `minha-skill` and paste the text. Would you rather not use the prompt? Create the file at the path given, with the content shown.
+Open the terminal in a folder of your own. In the steps with a prompt, open Claude Code or Codex inside `minha-skill` and paste the text. Would you rather not use the prompt? Create the file with the content shown, at the path given.
 
 ### Step 1: create the folders
 
-Goal: separate the instructions, the program, and the test. Who does it: 🧠 you.
+Goal: keep the instructions, the program, and the test separate. Who does it: 🧠 you.
 
 ```bash
 mkdir -p minha-skill/skills/limite-mei/scripts minha-skill/tests && cd minha-skill
@@ -51,14 +51,12 @@ Check: `ls` → `skills  tests`
 
 ### Step 2: write the test before the program
 
-Goal: define what is correct before any calculation exists. Who does it: 🤖 Claude Code or Codex, with your approval.
-
-The program prints its messages in Portuguese. The prompt below uses two of them: "excesso até 20%" (excess of up to 20%) and "excesso acima de 20%" (excess above 20%).
+Goal: state what is correct before any calculation exists. Who does it: 🤖 Claude Code or Codex, with your approval.
 
 Prompt:
 
 ```
-Create tests/test_limite.py with unittest for the function situacao(ano, receitas), which does not exist yet, in skills/limite-mei/scripts/limite.py. Cases: in 2026 the limit is 81000; 97200 is "excesso até 20%" and 97201 is "excesso acima de 20%"; negative revenue, an empty list, a value with a thousands separator ("6.000"), "Infinity", and a year other than 2026 raise ValueError. Do not create the program yet.
+Create tests/test_limite.py with unittest for the function situacao(ano, receitas), which does not exist yet, in skills/limite-mei/scripts/limite.py. Cases: in 2026 the limit is 81000; 97200 is "excesso até 20%" (over the limit by up to 20%) and 97201 is "excesso acima de 20%" (over by more than 20%); negative revenue, an empty list, a value with a thousands separator ("6.000"), "Infinity", and any year other than 2026 raise ValueError. Do not create the program yet.
 ```
 
 File `tests/test_limite.py`:
@@ -82,7 +80,7 @@ class Limite(unittest.TestCase):
 if __name__ == "__main__": unittest.main()
 ```
 
-Check: `python3 -m unittest discover -s tests` → `ModuleNotFoundError: No module named 'limite'`. A failure is expected here: the program doesn't exist yet.
+Check: `python3 -m unittest discover -s tests` → `ModuleNotFoundError: No module named 'limite'`. A failure is expected here: the program does not exist yet.
 
 ### Step 3: write the program
 
@@ -91,7 +89,7 @@ Goal: do the calculation and refuse any year nobody has verified. Who does it: �
 Prompt:
 
 ```
-Create skills/limite-mei/scripts/limite.py so the tests pass. Rules: standard library only; money in Decimal, never float; the source of the rule in the top comment; a constant with the verified years; a clear error and a non-zero exit when the input is invalid.
+Create skills/limite-mei/scripts/limite.py so the tests pass. Rules: standard library only; money in Decimal, never float; the source of the rule in the top comment; a constant with the verified years; a clear error and a nonzero exit code when the input is invalid.
 ```
 
 File `skills/limite-mei/scripts/limite.py`:
@@ -131,11 +129,11 @@ def main():
 if __name__ == "__main__": main()
 ```
 
-Check, with three commands:
+Check, three commands:
 
 ```bash
 python3 -m unittest discover -s tests                                                    # → OK (3 tests)
-python3 skills/limite-mei/scripts/limite.py --ano 2026 --receitas "6000;7500;8200"        # → resta: 59300 (remaining)
+python3 skills/limite-mei/scripts/limite.py --ano 2026 --receitas "6000;7500;8200"        # → resta: 59300 (amount remaining)
 python3 skills/limite-mei/scripts/limite.py --ano 2027 --receitas "6000"                  # → ERRO: ano 2027 sem limite conferido (error: no verified limit for 2027)
 ```
 
@@ -170,11 +168,11 @@ Se o programa responder `ERRO`, mostre a mensagem e pare. Não faça a conta por
 Fonte: LC 123/2006, art. 18-A.
 ```
 
-The `description` helps the AI decide whether to open the skill. Write it using the words you use day to day.
+The `description` helps the AI decide whether to open the skill. Write it with the words you use every day.
 
 Check: `head -2 skills/limite-mei/SKILL.md` → the second line is `name: limite-mei`
 
-### Step 5: install in a test project
+### Step 5: install it in a test project
 
 Goal: use the skill without touching the ones you already have. Who does it: ⚙️ script.
 
@@ -194,8 +192,6 @@ for s in "$(cd "$(dirname "$0")" && pwd)"/skills/*/; do
 done
 ```
 
-The script's messages mean: "use claude ou codex" (use claude or codex), "diga a pasta do projeto" (give the project folder), "pulei (já existe)" (skipped, already exists), and "instalei" (installed).
-
 ```bash
 chmod +x copiar.sh && mkdir -p ../teste-mei && ./copiar.sh ../teste-mei
 ```
@@ -204,11 +200,11 @@ For Codex, add `codex` at the end: `./copiar.sh ../teste-mei codex`.
 
 This script belongs to your skill. The kit's `instalar.sh` is a different one, with other options.
 
-Check: the output is `instalei: limite-mei`. Run it again → `pulei (já existe): limite-mei`
+Check: the output is `instalei: limite-mei` (installed). Run it again → `pulei (já existe): limite-mei` (skipped, already exists)
 
 ### Step 6: ask the way you would at the office
 
-Goal: watch the AI find the skill on its own. Who does it: 🧠 you.
+Goal: see the AI find the skill on its own. Who does it: 🧠 you.
 
 ```bash
 cd ../teste-mei && claude      # or: codex
@@ -217,19 +213,19 @@ cd ../teste-mei && claude      # or: codex
 Type:
 
 ```
-This MEI is not a truck driver and opened in 2020. It had revenue of R$ 6.000, R$ 7.500, and R$ 8.200 from January to March 2026 (Brazilian number format). How much is left before the limit?
+This MEI is not a truck driver and opened in 2020. Revenue was 6.000, 7.500, and 8.200 from January through March 2026. How much is left before the limit?
 ```
 
 Check: the answer shows R$ 59.300. Ask "which command did you run?": it must mention `limite.py`. Then ask the same for 2027: it must say the program refused the year.
 
 ## 5. Maintenance and scheduling
 
-Nothing is scheduled: the skill only runs when you ask. What does have an expiration date is the table. When the regulation changes:
+Nothing is scheduled: the skill runs only when you ask. What has a deadline is the table. When the law changes, go back to the source folder (`cd ../minha-skill`) and:
 
-1. 🧠 Open the regulation at the official source.
+1. 🧠 Open the legal text at the official source.
 2. 🤖 Change the test, then the program and the date in the top comment.
 3. ⚙️ Run `python3 -m unittest discover -s tests`.
-4. ⚙️ Update the copy the AI uses: `ATUALIZAR=1 ./copiar.sh ../teste-mei`. Without this, it keeps using the old table.
+4. ⚙️ Update the copy the AI uses. In Claude Code: `ATUALIZAR=1 ./copiar.sh ../teste-mei`. In Codex: `ATUALIZAR=1 ./copiar.sh ../teste-mei codex`. Without this, it keeps the old table.
 5. 🧠 Check one case by hand before using it for a client.
 
 To stop using it, remove the skill folder from `.claude/skills` or `.agents/skills`.
@@ -238,17 +234,17 @@ To stop using it, remove the skill folder from `.claude/skills` or `.agents/skil
 
 The first five happened in this kit and are recorded in [FALHAS.md](FALHAS.md).
 
-| What showed up | Cause | Fix |
+| What you saw | Cause | Fix |
 |---|---|---|
-| Invalid input turned into a result | the program didn't check what it received | validate before calculating, with a test for each refusal |
-| `6.000` became 6 | the thousands separator was read as a decimal point | accept only `6000` or `6000.50` and refuse everything else |
+| Invalid input produced a result | the program did not check what it received | validate before calculating, with a test for each refusal |
+| `6.000` became 6 | the thousands separator was read as a decimal point | accept only `6000` or `6000.50` and refuse the rest |
 | A difference of a few cents in INSS (Brazil's social security contribution) | cents were truncated only on the total | follow the source's rule, bracket by bracket |
-| Reconciliation was slow or matched the wrong pair | the method didn't look at the exact date first | compare against a search of all combinations on small cases |
-| The program refused 2027 and the AI calculated it on its own | `SKILL.md` didn't tell it to stop | write in `SKILL.md`: on `ERRO` (error), show the message and stop |
-| The AI answered without running the program | the `description` may be missing the word you used | add the word and start a new conversation |
+| Reconciliation was slow or matched the wrong pair | the method did not look at the exact date first | compare against a search of all combinations in small cases |
+| The program refused 2027 and the AI did the math on its own | `SKILL.md` did not tell it to stop | write in `SKILL.md`: on `ERRO` (error), show the message and stop |
+| The AI answered without running the program | the `description` may lack the word you used | add the word and start a new conversation |
 
 ## 7. Next steps
 
 - See the full version in [`skills/mei-limite`](skills/mei-limite) and the tests in [`tests/test_scripts.py`](tests/test_scripts.py).
-- Swap the rule: any calculation with a table and an expiration date fits this format (test, program with a validity period, instructions).
-- A skill without calculations needs no program. [`cobranca-documentos`](skills/cobranca-documentos/SKILL.md) is text only.
+- Swap the rule: any calculation with a table and a validity period fits this format (test, program with a validity period, instructions).
+- A skill with no calculation needs no program. [`cobranca-documentos`](skills/cobranca-documentos/SKILL.md) is just text.

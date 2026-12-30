@@ -21,7 +21,7 @@ Un conjunto de instrucciones listas (skills) que enseña a tu IA a hacer tareas 
 ## Pídeselo a tu IA
 
 ```
-Clona https://github.com/inematds/skills-contadores, lee el README e instala las skills. Después dime qué hace cada una y qué necesito tener a mano.
+Lee el README de https://github.com/inematds/skills-contadores y dime qué hace cada skill, qué no cubre y qué necesito tener a mano. Solo después de que te diga que sí, descarga el kit, ejecuta las pruebas e instala las skills, sin borrar ninguna que ya tenga.
 ```
 
 ## Cuánto cuesta
@@ -34,11 +34,11 @@ Este kit sirve para que la IA no haga las cuentas de memoria y para dejar el ras
 
 | Skill | Para qué sirve | Programa |
 |---|---|---|
-| `simples-nacional-das` | DAS por anexo, alícuota efectiva y factor R | sí |
+| `simples-nacional-das` | DAS por anexo, tasa efectiva y factor R | sí |
 | `folha-inss-irrf` | INSS, IRRF y neto de 2026 | sí |
 | `ferias-13` | vacaciones y aguinaldo (13º) brutos | sí |
 | `mei-limite` | cuánto falta para el límite del MEI | sí |
-| `conciliacao-bancaria` | extracto vs. libro mayor | sí |
+| `conciliacao-bancaria` | estado de cuenta vs. libro mayor | sí |
 | `reforma-ano-teste` | desglose de CBS/IBS de 2026 | sí |
 | `fechamento-mensal` | guion del cierre | no |
 | `cobranca-documentos` | mensaje al cliente | no |

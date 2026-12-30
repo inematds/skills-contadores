@@ -31,7 +31,7 @@ Wherever there is math, a Python program does the calculation and refuses to use
 ## Ask your AI
 
 ```
-Clone https://github.com/inematds/skills-contadores, read the README, and install the skills. Then tell me what each one does and what I need to have on hand.
+Read the README at https://github.com/inematds/skills-contadores and tell me what each skill does, what it doesn't cover, and what I need to have on hand. Only after I say yes, download the kit, run the tests, and install the skills, without deleting any I already have.
 ```
 
 ## How much it costs
@@ -78,7 +78,7 @@ The DAS calculation does not cover:
 - ISS (municipal service tax) withheld at source
 - Exports
 - Newly started businesses
-- RBT12 (gross revenue for the last 12 months) above R$ 3,6 million
+- RBT12 (gross revenue for the last 12 months) above R$ 3.6 million
 
 The payroll calculation does not cover 13th salary, vacation pay, termination pay, or pró-labore (partners' compensation).
 

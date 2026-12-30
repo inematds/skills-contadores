@@ -21,7 +21,7 @@ Um conjunto de instruções prontas (skills) que ensina a sua IA a fazer tarefas
 ## Peça para a sua IA
 
 ```
-Clone https://github.com/inematds/skills-contadores, leia o README e instale as skills. Depois me diga o que cada uma faz e o que preciso ter em mãos.
+Leia o README de https://github.com/inematds/skills-contadores e me diga o que cada skill faz, o que ela não trata e o que preciso ter em mãos. Só depois do meu sim, baixe o kit, rode os testes e instale as skills, sem apagar nenhuma que eu já tenha.
 ```
 
 ## Quanto custa
